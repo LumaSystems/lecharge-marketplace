@@ -32,3 +32,21 @@ test('using-lecharge SKILL.md has required frontmatter and no em dash', async ()
   assert.match(md, /\bdescription:/);
   assert.equal(md.includes('—'), false, 'em dash found in SKILL.md');
 });
+
+test('using-lecharge routes CRM work to the crm skill', async () => {
+  const md = await readFile(path.join(root, 'plugins/lecharge-core/skills/using-lecharge/SKILL.md'), 'utf8');
+  assert.match(md, /lecharge-core:crm/, 'using-lecharge does not route to the crm skill');
+});
+
+test('crm SKILL.md has required frontmatter and no em dash', async () => {
+  const md = await readFile(path.join(root, 'plugins/lecharge-core/skills/crm/SKILL.md'), 'utf8');
+  assert.match(md, /^---[\s\S]*\bname:\s*crm\b/m);
+  assert.match(md, /\bdescription:/);
+  assert.equal(md.includes('—'), false, 'em dash found in SKILL.md');
+});
+
+test('lecharge-core wires both the linear and attio MCP servers', async () => {
+  const mcp = await readJSON('plugins/lecharge-core/.mcp.json');
+  assert.ok(mcp.mcpServers?.linear?.url, 'linear MCP server missing');
+  assert.ok(mcp.mcpServers?.attio?.url, 'attio MCP server missing');
+});

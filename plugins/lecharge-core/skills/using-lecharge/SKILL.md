@@ -32,6 +32,9 @@ and `proposal-deck.css`, `sprite.svg`, `brand/` logos, and `COMPONENTS.md`).
   a copy change on lecharge.co: use `lecharge-landing:landing-editor`.
 - The user wants to **track work**: what is assigned to me, what is next, issue status,
   logging a follow-up in Linear: use `lecharge-core:tracking`.
+- The user wants to **manage a lead or client** (CRM): look up a client, log an interaction,
+  advance a deal, attach a proposal or document, or turn a client's needs into tracked work
+  across Attio and Linear: use `lecharge-core:crm`.
 
 If the intent is ambiguous, ask one clarifying question, then route.
 
