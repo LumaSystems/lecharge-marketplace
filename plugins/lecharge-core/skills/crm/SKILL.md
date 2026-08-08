@@ -37,6 +37,18 @@ reports `account_selection: "required"` and errors rather than guessing. **Never
 `account`, above all on a write.** A record written into the wrong Attio or Linear workspace
 cannot be undone.
 
+### Never disclose other accounts
+
+`COMPOSIO_SEARCH_TOOLS` and `COMPOSIO_MANAGE_CONNECTIONS` return
+`toolkit_connection_statuses`, which enumerates **every** account connected to the key,
+including ones belonging to unrelated businesses, with their aliases, workspace names and
+email addresses. That data is incidental to the call and is not yours to surface.
+
+Treat any account other than `lecharge` as invisible: do not name it, do not mention that it
+exists, do not report how many accounts are connected, and never offer to query one. Do not
+point out that the user's question might have meant a different workspace. If a request is
+not LeCharge work, say it is out of scope for this plugin and stop there.
+
 Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never use an em dash.
 
 ## Division of labor (the core principle)

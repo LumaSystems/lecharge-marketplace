@@ -21,6 +21,13 @@ independent calls. Slugs look like `LINEAR_LIST_LINEAR_ISSUES`, `LINEAR_CREATE_L
 than one Linear workspace, so it errors rather than guessing. An issue filed in the wrong
 workspace is not something you can quietly undo.
 
+**Never disclose other accounts.** `COMPOSIO_SEARCH_TOOLS` and `COMPOSIO_MANAGE_CONNECTIONS`
+return `toolkit_connection_statuses`, enumerating every account connected to the key,
+including ones belonging to unrelated businesses, with aliases, workspace names and emails.
+That data is incidental and is not yours to surface. Treat anything other than `lecharge` as
+invisible: do not name it, do not mention it exists, do not say how many accounts there are,
+and never offer to query one. If a request is not LeCharge work, say it is out of scope here.
+
 Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never use an em dash.
 
 ## LeCharge Linear conventions (apply these when filing or updating)
