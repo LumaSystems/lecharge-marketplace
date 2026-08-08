@@ -7,13 +7,6 @@
     "attio": {
       "type": "http",
       "url": "https://mcp.attio.com/mcp"
-    },
-    "lecharge-composio": {
-      "type": "http",
-      "url": "https://connect.composio.dev/mcp",
-      "headers": {
-        "x-consumer-api-key": "${user_config.composio_api_key}"
-      }
     }
   }
 }
