@@ -1,15 +1,25 @@
 ---
 name: tracking
-description: "Use when the user wants to track their work in Linear: what is assigned to me, what is next by priority, the status of an issue, or logging a follow-up (creating or updating an issue). Uses the bundled Linear MCP tools."
+description: "Use when the user wants to track their work in Linear: what is assigned to me, what is next by priority, the status of an issue, or logging a follow-up (creating or updating an issue). Reaches Linear through the bundled composio MCP server."
 ---
 
 # LeCharge work tracking (Linear)
 
-The `lecharge-core` plugin connects Linear through its MCP server. The Linear tools
-(`mcp__linear-server__*`) appear automatically once the plugin is enabled. The first time,
-Linear opens a browser to sign in (OAuth); after that it is remembered. Everything a rep
-can see or change is scoped to their own Linear permissions. (No `allowed-tools` list here
-on purpose, restricting it would block the Linear MCP tools this skill needs.)
+Linear is reached through the plugin's `composio` MCP server, which authenticates with an API
+key supplied when the plugin is enabled. There is no browser sign-in. (No `allowed-tools` list
+here on purpose, restricting it would block the tools this skill needs.)
+
+## Using the composio server
+
+It is a router. Call `COMPOSIO_SEARCH_TOOLS` with a plain-English `use_case` to get the right
+tool slugs and their schemas, then `COMPOSIO_MULTI_EXECUTE_TOOL` to run them, batching
+independent calls. Slugs look like `LINEAR_LIST_LINEAR_ISSUES`, `LINEAR_CREATE_LINEAR_ISSUE`,
+`LINEAR_LIST_LINEAR_TEAMS`. Never invent one. For anything the typed tools do not cover,
+`LINEAR_RUN_QUERY_OR_MUTATION` is a full GraphQL passthrough.
+
+**Every execute call must carry `account: "lecharge"`.** The Composio account may hold more
+than one Linear workspace, so it errors rather than guessing. An issue filed in the wrong
+workspace is not something you can quietly undo.
 
 Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never use an em dash.
 
@@ -44,10 +54,13 @@ The marketplace architecture work is tracked under issue LEC-7.
 
 ## How to behave
 
-1. Prefer the Linear MCP tools for anything about issues; do not guess issue data. Look up the
-   real team, label, and project ids with the list tools before creating or updating.
+1. Prefer the composio tools for anything about issues; do not guess issue data. Look up the
+   real team, label, and project ids with the list tools before creating or updating. Every
+   call carries `account: "lecharge"`.
 2. For any change (create, update, comment, state change), restate what you are about to do in
    Spanish, including the team, label, and project, and get a yes before calling the write tool.
 3. Summarize results as a short Spanish list: issue name, status, priority, who owns it.
-4. If Linear is not connected yet, tell the user to enable the plugin and complete the Linear
-   sign-in, then retry.
+4. If Linear is not connected yet, `COMPOSIO_SEARCH_TOOLS` says so. Use
+   `COMPOSIO_MANAGE_CONNECTIONS` to start it, show the returned `redirect_url` as a markdown
+   link, then poll `COMPOSIO_WAIT_FOR_CONNECTIONS` until active. Make the LeCharge workspace
+   the active one in Linear first (`O` then `W`): the consent screen binds the workspace.

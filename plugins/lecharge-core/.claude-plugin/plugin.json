@@ -1,10 +1,19 @@
 {
   "name": "lecharge-core",
   "displayName": "LeCharge Core",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Orientation, brand rules, issue tracking, and CRM lead management for all LeCharge skills. Install this first.",
   "author": { "name": "LumaSystems" },
   "homepage": "https://lecharge.co",
   "keywords": ["lecharge", "orientation", "brand", "linear", "attio", "crm"],
+  "userConfig": {
+    "composio_api_key": {
+      "type": "string",
+      "title": "Composio API key",
+      "description": "From your Composio dashboard under Sessions & API Key (starts with ck_). Enables the composio connector, which reaches LeCharge's Attio and Linear with header auth instead of OAuth.",
+      "sensitive": true,
+      "required": true
+    }
+  },
   "mcpServers": "./.mcp.json"
 }

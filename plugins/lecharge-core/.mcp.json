@@ -1,12 +1,11 @@
 {
   "mcpServers": {
-    "linear": {
+    "composio": {
       "type": "http",
-      "url": "https://mcp.linear.app/mcp"
-    },
-    "attio": {
-      "type": "http",
-      "url": "https://mcp.attio.com/mcp"
+      "url": "https://connect.composio.dev/mcp?w=lecharge",
+      "headers": {
+        "x-consumer-api-key": "${user_config.composio_api_key}"
+      }
     }
   }
 }
