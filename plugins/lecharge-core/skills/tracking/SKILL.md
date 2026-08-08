@@ -1,6 +1,6 @@
 ---
 name: tracking
-description: Use when the user wants to track their work in Linear: what is assigned to me, what is next by priority, the status of an issue, or logging a follow-up (creating or updating an issue). Uses the bundled Linear MCP tools.
+description: "Use when the user wants to track their work in Linear: what is assigned to me, what is next by priority, the status of an issue, or logging a follow-up (creating or updating an issue). Uses the bundled Linear MCP tools."
 ---
 
 # LeCharge work tracking (Linear)

@@ -1,6 +1,6 @@
 ---
 name: crm
-description: Use when the user wants to manage a LeCharge lead or client across Attio and Linear: look up a client, log an interaction, advance a deal, attach a proposal or document, or turn a client's needs into tracked work. Uses the bundled Attio and Linear MCP tools together.
+description: "Use when the user wants to manage a LeCharge lead or client across Attio and Linear: look up a client, log an interaction, advance a deal, attach a proposal or document, or turn a client's needs into tracked work. Uses the bundled Attio and Linear MCP tools together."
 ---
 
 # LeCharge CRM lead management (Attio + Linear)
