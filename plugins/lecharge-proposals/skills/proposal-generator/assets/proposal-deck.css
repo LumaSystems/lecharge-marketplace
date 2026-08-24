@@ -164,16 +164,23 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
 .shot.fill { width: 100%; margin: 0; }
 .shot.fill img { width: 100%; height: auto; }
 
-/* ---------- .phone: a terminal capture in a device frame ---------- */
+/* .shot.crop: a tall capture clipped to a fixed height, top aligned, no
+   chrome bar. For settings screens where only the top matters. */
+.shot.crop { --ch: 72mm; width: 100%; margin: 0; height: var(--ch); border-radius: 14px; }
+.shot.crop .chrome { display: none; }
+.shot.crop img { width: 100%; height: auto; }
+
+/* ---------- .phone: a terminal capture in a device frame ----------
+   Real black bezel, the LeCharge convention. --bez scales with --ph. */
 .phone {
-  --ph: 100mm;
+  --ph: 100mm; --bez: 7px;
   width: fit-content;
-  border: 1px solid var(--hair); border-radius: 20px; padding: 5px;
-  background: #fff; box-shadow: var(--shadow-shot);
+  border: var(--bez) solid #111114; border-radius: calc(var(--bez) * 3.6);
+  background: #111114; box-shadow: 0 2px 5px rgba(0,0,0,.07), 0 18px 44px rgba(0,0,0,.13);
 }
-.phone img { display: block; height: var(--ph); width: auto; border-radius: 15px; }
-.phone.sm { --ph: 90mm; }
-.phone.lg { --ph: 116mm; }
+.phone img { display: block; height: var(--ph); width: auto; border-radius: calc(var(--bez) * 2.4); }
+.phone.sm { --ph: 90mm; --bez: 6px; }
+.phone.lg { --ph: 118mm; --bez: 9px; }
 
 /* row of terminal screens, each with its own caption */
 .phones { display: flex; gap: 9mm; justify-content: center; align-items: flex-start; }
@@ -181,9 +188,9 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
 .phones .step .cap { font-size: 12pt; color: var(--ink-3); margin-top: 4.5mm; text-align: center; line-height: 1.35; }
 .phones .step .cap b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 1.5mm; }
 /* three phones have room to breathe, five need to tighten */
-.phones.g3 .phone { --ph: 100mm; }
+.phones.g3 .phone { --ph: 100mm; --bez: 7px; }
 .phones.g5 { gap: 6mm; }
-.phones.g5 .phone { --ph: 98mm; }
+.phones.g5 .phone { --ph: 98mm; --bez: 6px; }
 .phones.g5 .step .cap { font-size: 11pt; }
 
 /* ---------- caption under any capture ---------- */
@@ -201,3 +208,79 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
 /* ---------- two captures side by side ---------- */
 .shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-items: start; }
 .shots2 .figcap { font-size: 11.5pt; margin-top: 4mm; }
+
+/* caption block under a capture: mono kicker, title, description.
+   Richer than .figcap, use it when each capture makes its own point. */
+.capblock { margin-top: 5.5mm; }
+.capblock .n { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 9.5pt; font-weight: 600; color: var(--accent-deep); }
+.capblock h4 { font-size: 15pt; margin-top: 2.5mm; }
+.capblock p { font-size: 12pt; color: var(--ink-3); margin-top: 2.5mm; line-height: 1.42; }
+
+/* ============================================================
+   SECTION DIVIDERS, STEP SLIDES, ICON CARDS
+   The showcase vocabulary: a deck that walks through a product
+   uses these, not plain body slides.
+   ============================================================ */
+
+/* ---------- divider slide: announces a part of the deck ---------- */
+.slide.divisor { justify-content: center; }
+.divisor h2 { font-size: 40pt; letter-spacing: -.03em; line-height: 1.06; max-width: 20ch; margin-top: 5mm; }
+.divisor h2 .g { color: var(--accent); }
+.divisor .sub { font-size: 16pt; color: var(--ink-2); margin-top: 6mm; max-width: 54ch; line-height: 1.45; }
+
+/* ---------- ghost numeral: the big pale step number ----------
+   Sits behind the rail, on the rail's side. Purely decorative. */
+.ghost {
+  position: absolute; top: 7mm; z-index: 0; pointer-events: none;
+  font-weight: 800; font-size: 140pt; letter-spacing: -.045em; line-height: 1;
+  color: var(--accent); opacity: .11;
+}
+.ghost.r { right: 22mm; }
+.ghost.l { left: 22mm; }
+
+/* ---------- step slide: one phone beside a copy rail ----------
+   Alternate .paso and .paso.rev down the deck so the eye zigzags. */
+.slide.paso .s-body { justify-content: center; position: relative; z-index: 1; }
+.paso-grid { display: grid; grid-template-columns: auto 1fr; gap: 16mm; align-items: center; }
+.paso-grid.rev { grid-template-columns: 1fr auto; }
+.paso-grid .rail h2 { font-size: 30pt; margin-top: 4mm; max-width: 18ch; }
+.paso-grid .rail .s-lead { margin-top: 5mm; max-width: 46ch; }
+
+/* ---------- check bullets: green tick in a tinted tile ---------- */
+.checks { margin-top: 7mm; display: grid; gap: 4.5mm; }
+.checks .li { display: flex; gap: 4mm; align-items: flex-start; font-size: 13pt; color: var(--ink-2); line-height: 1.45; }
+.checks .li b { color: var(--ink); font-weight: 600; }
+.checks .ck { flex: 0 0 auto; width: 21px; height: 21px; border-radius: 7px; background: var(--accent-tint); display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.checks .ck svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- icon tile inside a .scard ---------- */
+.scard .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-tint); display: flex; align-items: center; justify-content: center; margin-bottom: 5mm; }
+.scard .ico svg { width: 21px; height: 21px; fill: none; stroke: var(--accent-deep); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.scard .ico.mute { background: var(--bg-alt); }
+.scard .ico.mute svg { stroke: var(--ink-2); }
+/* the two-up variant: fewer, bigger cards carrying check bullets */
+.scard.big { padding: 8mm 8.5mm; }
+.scard.big .ico { width: 54px; height: 54px; border-radius: 15px; margin-bottom: 6mm; }
+.scard.big .ico svg { width: 27px; height: 27px; }
+.scard.big h4 { font-size: 20pt; margin-top: 2mm; }
+.scard.big .checks { margin-top: 5mm; gap: 3.5mm; }
+.scard.big .checks .li { font-size: 12.4pt; }
+
+/* ---------- dark callout bar: the one line that must land ---------- */
+.scallout.dark {
+  background: var(--bg-dark); border: 0; border-left: 0; border-radius: 12px;
+  padding: 5.5mm 7mm; display: flex; align-items: center; gap: 5mm;
+}
+.scallout.dark p { color: rgba(255,255,255,.72); font-size: 13pt; margin: 0; }
+.scallout.dark b { color: #fff; font-weight: 600; }
+.scallout.dark .g { color: var(--accent-2); }
+.scallout.dark .ico { flex: 0 0 auto; display: flex; }
+.scallout.dark .ico svg { width: 21px; height: 21px; fill: none; stroke: var(--accent-2); stroke-width: 1.8; }
+
+/* ---------- chips: short proof points on a closing slide ---------- */
+.chips { display: flex; gap: 4mm; margin-top: 8mm; flex-wrap: wrap; }
+.chip { display: flex; align-items: center; gap: 3mm; border: 1px solid var(--hair); border-radius: 999px; padding: 3mm 6.5mm; font-size: 12.5pt; font-weight: 500; color: var(--ink); }
+.chip svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* five step columns instead of four */
+.flow.f5 { grid-template-columns: repeat(5,1fr); }

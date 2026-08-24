@@ -35,6 +35,8 @@ and `proposal-deck.css`, `sprite.svg`, `brand/` logos, and `COMPONENTS.md`).
 - The user wants to **manage a lead or client** (CRM): look up a client, log an interaction,
   advance a deal, attach a proposal or document, or turn a client's needs into tracked work
   across Attio and Linear: use `lecharge-core:crm`.
+- The user wants to **change the tooling itself**: add or edit a skill, add a plugin, change
+  the design system, or release so Cowork picks it up: use `lecharge-core:marketplace`.
 
 If the intent is ambiguous, ask one clarifying question, then route.
 

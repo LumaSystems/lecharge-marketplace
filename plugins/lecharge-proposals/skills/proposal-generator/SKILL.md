@@ -104,7 +104,7 @@ the type, and never override a font size from the chassis.**
 | Element | Limit |
 |---|---|
 | `.s-title` | 8 words |
-| `.s-lead` | 30 words, and only on slides without a screenshot |
+| `.s-lead` | 30 words |
 | `.scard p` | 22 words |
 | `.fstep p` | 18 words |
 | Cards in one `.grid` | 4 |
@@ -113,10 +113,25 @@ the type, and never override a font size from the chassis.**
 | `.phones .cap` | 10 words after the bold label |
 | `.split .rail` bullets | 3 |
 
-Balance rules: a screenshot slide carries a title and a caption, not a lead paragraph too.
-A `.split` rail holds either prose or bullets, not both at length. If a slide has one short
-sentence floating in the middle of the canvas, it wants to be a `statement` slide, not an
-underfilled body slide.
+Balance rules: on a screenshot slide the explanation goes **above** the capture, in the
+`.s-lead`, never as a caption below it. A `.split` rail holds either prose or bullets, not
+both at length. If a slide has one short sentence floating in the middle of the canvas, it
+wants to be a `statement` or `divisor` slide, not an underfilled body slide.
+
+### Showing the terminal flow
+
+When the driver experience is a real part of the proposal, do not squeeze it onto one
+slide. Use the showcase pattern:
+
+1. `slide-divisor` announcing the part (`Parte 2 &middot; Para el conductor`).
+2. `slide-pasos-resumen`, the five steps as a numbered strip, so the audience sees the
+   whole shape before the detail.
+3. One `slide-paso` per step, alternating `.paso-grid` and `.paso-grid.rev`, with the
+   `.ghost` numeral moving between `.r` and `.l` to follow the rail.
+
+Use the compact `slide-terminal` only when the terminal is a side argument and you have
+exactly one slide for it. The same pattern works for the panel: a `slide-divisor` for
+`Parte 1 &middot; Para el operador`, then the panel slides.
 
 ### Page budget for the document
 

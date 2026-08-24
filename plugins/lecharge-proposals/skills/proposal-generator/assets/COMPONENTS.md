@@ -375,17 +375,21 @@ Header plus a gantt (set `--cols` to the number of months).
 ```
 
 ## slide-panel (captura del panel, pantalla completa)
-One admin capture as the whole point of the slide. The `.shot` is height driven, so it
-always fits: do not add a `.s-lead` to this slide, the caption carries the message.
+One admin capture as the whole point of the slide. **The explanation goes above the
+capture, in the `.s-lead`, not in a caption below it.** That is the LeCharge convention:
+the reader gets the claim, then sees the proof. Do not add a `.figcap` here as well.
 ```html
 <section class="slide">
-  <div class="s-head"><div class="s-kicker">El producto</div><h2 class="s-title sm">{{titulo_panel}}</h2></div>
+  <div class="s-head">
+    <div class="s-kicker">Panel, tiempo real</div>
+    <h2 class="s-title sm">{{titulo_panel}}</h2>
+    <p class="s-lead">{{explicacion}}</p>
+  </div>
   <div class="s-body">
     <div class="shot">
       <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
       <img src="assets/producto/admin/01-panel-de-control.jpg" alt="Panel de control LeCharge">
     </div>
-    <p class="figcap"><b>{{pie_titulo}}.</b> {{pie_texto}}</p>
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
 </section>
@@ -417,10 +421,15 @@ capture on the left.
 </section>
 ```
 
-## slide-terminal (flujo del conductor)
-The self-service terminal as a row of phone frames. Set the count class on `.phones` to
-match the number of `.step` children: `g3` (three, roomy) or `g5` (five, tight). Never
-more than five, and never a single phone alone on a slide.
+## slide-terminal (flujo del conductor, compacto)
+The whole terminal flow compressed into one slide, as a row of phone frames. **This is the
+short form.** When the terminal is the point of the deck, use `slide-pasos-resumen`
+followed by one `slide-paso` per step instead: that is how the LeCharge product deck does
+it and it reads far better. Reach for this block only when the terminal is a supporting
+argument inside a priced proposal and you can spare exactly one slide.
+
+Set the count class on `.phones` to match the number of `.step` children: `g3` (three,
+roomy) or `g5` (five, tight). Never more than five, and never a single phone alone here.
 ```html
 <section class="slide">
   <div class="s-head"><div class="s-kicker">Experiencia del conductor</div><h2 class="s-title sm">{{titulo_flujo}}</h2></div>
@@ -459,6 +468,174 @@ Two panel captures side by side, each with a short caption.
         <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/04-tarifas-y-precios.jpg" alt="Tarifas y precios"></div>
         <p class="figcap">{{pie_2}}</p>
       </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-divisor (separador de parte)
+Announces a part of the deck. Nothing else on the slide. Use one before the panel run and
+one before the terminal run, so the deck reads as chapters.
+```html
+<section class="slide divisor">
+  <div class="s-head">
+    <div class="s-kicker">Parte 1 &middot; Para el operador</div>
+    <h2>{{titulo}} <span class="g">{{titulo_verde}}</span></h2>
+    <p class="sub">{{bajada}}</p>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-paso (un paso del flujo: telefono + argumentos)
+**This is the block for the terminal flow, one slide per step.** A single phone beside a
+copy rail, with a big pale step numeral behind the rail. Alternate `.paso-grid` and
+`.paso-grid.rev` down the deck, and move `.ghost` between `.r` and `.l` to match: the
+numeral always sits on the rail's side.
+```html
+<section class="slide paso">
+  <div class="ghost r">01</div>
+  <div class="s-body">
+    <div class="paso-grid">
+      <div class="phone lg"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+      <div class="rail">
+        <div class="s-kicker">Paso 1 &middot; Cargador</div>
+        <h2>{{titulo_paso}}</h2>
+        <p class="s-lead">{{descripcion_paso}}</p>
+        <div class="checks">
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{punto_1}}</div></div>
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{punto_2}}</div></div>
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{punto_3}}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+Next step flips both: `<div class="ghost l">02</div>` and `<div class="paso-grid rev">`, with
+the `.rail` written first and the `.phone` second.
+
+## slide-pasos-resumen (los pasos en una sola diapositiva)
+The whole flow as a numbered strip, before the individual step slides. Use `.flow.f5` for
+five steps, plain `.flow` for four.
+```html
+<section class="slide">
+  <div class="s-head">
+    <div class="s-kicker">Parte 2 &middot; Para el conductor</div>
+    <h2 class="s-title">{{titulo}}</h2>
+    <p class="s-lead">{{bajada}}</p>
+  </div>
+  <div class="s-body">
+    <div class="flow f5">
+      <div class="fstep"><div class="ix">1</div><h4>{{p1}}</h4><p>{{p1_desc}}</p></div>
+      <div class="fstep"><div class="ix">2</div><h4>{{p2}}</h4><p>{{p2_desc}}</p></div>
+      <div class="fstep"><div class="ix">3</div><h4>{{p3}}</h4><p>{{p3_desc}}</p></div>
+      <div class="fstep"><div class="ix">4</div><h4>{{p4}}</h4><p>{{p4_desc}}</p></div>
+      <div class="fstep"><div class="ix">5</div><h4>{{p5}}</h4><p>{{p5_desc}}</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-dos-experiencias (dos tarjetas grandes + barra oscura)
+Two audiences, side by side, each with an icon, and one dark bar underneath carrying the
+line that must land. Mark the card you want to lead with as `key`.
+```html
+<section class="slide">
+  <div class="s-head">
+    <div class="s-kicker">Como funciona</div>
+    <h2 class="s-title">{{titulo}}</h2>
+    <p class="s-lead">{{bajada}}</p>
+  </div>
+  <div class="s-body">
+    <div class="grid g2">
+      <div class="scard big key">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="n">El operador</div><h4>{{titulo_a}}</h4>
+        <div class="checks">
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{a1}}</div></div>
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{a2}}</div></div>
+        </div>
+      </div>
+      <div class="scard big">
+        <div class="ico mute"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <div class="n">El conductor</div><h4>{{titulo_b}}</h4>
+        <div class="checks">
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{b1}}</div></div>
+          <div class="li"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{b2}}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scallout dark" style="margin-top:7mm">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+      <p><b>{{frase_fuerte}}</b> <span class="g">{{frase_verde}}</span></p>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-configuracion (dos capturas recortadas, cada una con su punto)
+For settings screens, where only the top of the page matters. `.shot.crop` clips the
+capture to a fixed height with no browser chrome, and `.capblock` gives each one its own
+kicker, title and description.
+```html
+<section class="slide">
+  <div class="s-head">
+    <div class="s-kicker">Configuracion</div>
+    <h2 class="s-title sm">{{titulo}}</h2>
+    <p class="s-lead">{{bajada}}</p>
+  </div>
+  <div class="s-body">
+    <div class="shots2">
+      <div>
+        <div class="shot crop"><img src="assets/producto/admin/04-tarifas-y-precios.jpg" alt="Tarifas"></div>
+        <div class="capblock"><div class="n">Precios y facturacion</div><h4>{{titulo_1}}</h4><p>{{texto_1}}</p></div>
+      </div>
+      <div>
+        <div class="shot crop"><img src="assets/producto/admin/06-politicas-de-uso.jpg" alt="Politicas"></div>
+        <div class="capblock"><div class="n">Politicas y tarifas</div><h4>{{titulo_2}}</h4><p>{{texto_2}}</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-capacidades (rejilla de tarjetas con icono)
+Capabilities as a 3 by 2 grid. Tint the icon (`.ico`) for one audience and mute it
+(`.ico.mute`) for the other, so the two groups read apart without extra headings.
+```html
+<section class="slide">
+  <div class="s-head"><div class="s-kicker">Capacidades</div><h2 class="s-title">{{titulo}}</h2></div>
+  <div class="s-body">
+    <div class="grid g3">
+      <div class="scard">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="n">Operador</div><h4>{{c1}}</h4><p>{{c1_desc}}</p>
+      </div>
+      <!-- repeat, switching .ico to .ico mute for the conductor row -->
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-cierre-chips (cierre con sellos cortos)
+A closing statement with three short proof points as pills. Use instead of `slide-cierre`
+when the deck is a product showcase rather than a priced proposal.
+```html
+<section class="slide statement">
+  <div class="s-body">
+    <div class="big">{{cierre}} <span class="g">{{cierre_verde}}</span></div>
+    <p class="sub">{{bajada}}</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>{{sello_1}}</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>{{sello_2}}</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>{{sello_3}}</span>
     </div>
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
