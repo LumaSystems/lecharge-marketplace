@@ -12,7 +12,13 @@ an em dash.
   `example/presentacion-grupo-andes.html`.
 
 Both link `tokens.css` first, then their chassis. Assets (`tokens.css`, the chassis,
-`brand/logo.svg`, `brand/logo-white.svg`) are siblings of the generated HTML under `assets/`.
+`brand/logo.svg`, `brand/logo-white.svg`, `producto/`) are siblings of the generated HTML
+under `assets/`.
+
+**Product screenshots ship with the plugin.** Real captures of the admin panel and the
+self-service terminal live in `assets/producto/`. Read `assets/producto/CATALOGO.md` to
+choose one, it lists what every image shows and a ready Spanish caption. Do not open the
+images to decide. Both formats have screenshot blocks, listed at the end of each section.
 
 Pagination is protected by the chassis: in the document, every block has `break-inside:
 avoid` so nothing is cut across a page; in the deck, each `.slide` is a fixed page. After
@@ -192,6 +198,59 @@ Closing steps and a contact block.
 </div>
 ```
 
+## producto-panel (capturas del panel)
+A screenshot of the admin panel with a caption. `.figure` keeps the image and its caption
+together across a page break. Use `.figure.half` when the shot sits beside prose.
+```html
+<div class="sec"><span class="kicker">El producto</span></div>
+<h2 class="h">{{titulo_producto}}</h2>
+<hr class="rule">
+<p class="lead">{{descripcion_producto}}</p>
+<div class="figure">
+  <div class="shot">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
+    <img src="assets/producto/admin/01-panel-de-control.jpg" alt="Panel de control LeCharge">
+  </div>
+  <p class="figcap"><b>Panel de control.</b> {{pie_de_foto}}</p>
+</div>
+```
+Two panel captures side by side (each still gets its own caption):
+```html
+<div class="shots2">
+  <div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+    <p class="figcap">{{pie_1}}</p>
+  </div>
+  <div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/03-sesiones-e-ingresos.jpg" alt="Sesiones e ingresos"></div>
+    <p class="figcap">{{pie_2}}</p>
+  </div>
+</div>
+```
+
+## producto-terminal (capturas del terminal)
+The self-service flow as a row of phone frames. Use `g3` for a short flow and `g5` for the
+full one, matching the count of `.step` children.
+```html
+<div class="sec"><span class="kicker">Experiencia del conductor</span></div>
+<h2 class="h">{{titulo_flujo}}</h2>
+<hr class="rule">
+<div class="phones g3">
+  <div class="step">
+    <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+    <p class="cap"><b>1. Elige</b>{{paso_1}}</p>
+  </div>
+  <div class="step">
+    <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.png" alt="Metodo de pago"></div>
+    <p class="cap"><b>2. Paga</b>{{paso_2}}</p>
+  </div>
+  <div class="step">
+    <div class="phone"><img src="assets/producto/terminal/07-confirmacion.png" alt="Carga iniciada"></div>
+    <p class="cap"><b>3. Carga</b>{{paso_3}}</p>
+  </div>
+</div>
+```
+
 ---
 
 # Format B: presentacion horizontal (proposal-deck.css)
@@ -214,6 +273,12 @@ does NOT use `<meta name="lc-footer">`.
 </body>
 </html>
 ```
+
+**Vertical balance.** `.s-body` centers its content in the space the header leaves, which
+is what you want almost always: a short table or a three card grid sits in the optical
+middle of the slide instead of hanging under the title with a void beneath it. Only add
+`.top` when the block is tall enough to nearly fill the slide (a table past six rows, a
+gantt past four rows) and would otherwise push against the footer.
 
 Reusable slide footer (put on every slide except the cover):
 ```html
@@ -281,7 +346,7 @@ Header plus a return table.
 ```html
 <section class="slide">
   <div class="s-head"><div class="s-kicker">Retorno</div><h2 class="s-title sm">Proyeccion de retorno</h2></div>
-  <div class="s-body top">
+  <div class="s-body">
     <table class="stbl">
       <thead><tr><th>Concepto</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th></tr></thead>
       <tbody>
@@ -299,7 +364,7 @@ Header plus a gantt (set `--cols` to the number of months).
 ```html
 <section class="slide">
   <div class="s-head"><div class="s-kicker">Despliegue</div><h2 class="s-title sm">Cronograma de puesta en marcha</h2></div>
-  <div class="s-body top">
+  <div class="s-body">
     <div class="gantt" style="--cols:3">
       <div class="head"><span class="lh"></span><span>Mes 1</span><span>Mes 2</span><span>Mes 3</span></div>
       <div class="row"><div class="rl">{{fase_1}}</div><div class="cells"><div class="c"></div><div class="c"></div><div class="c"></div><div class="bar" style="left:0;width:66%">{{fase_1_dur}}</div></div></div>
@@ -307,6 +372,115 @@ Header plus a gantt (set `--cols` to the number of months).
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
 </section>
+```
+
+## slide-panel (captura del panel, pantalla completa)
+One admin capture as the whole point of the slide. The `.shot` is height driven, so it
+always fits: do not add a `.s-lead` to this slide, the caption carries the message.
+```html
+<section class="slide">
+  <div class="s-head"><div class="s-kicker">El producto</div><h2 class="s-title sm">{{titulo_panel}}</h2></div>
+  <div class="s-body">
+    <div class="shot">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
+      <img src="assets/producto/admin/01-panel-de-control.jpg" alt="Panel de control LeCharge">
+    </div>
+    <p class="figcap"><b>{{pie_titulo}}.</b> {{pie_texto}}</p>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-panel-split (captura del panel con argumentos al lado)
+Copy rail beside the capture. Use this when the screenshot needs three selling points next
+to it. Max three `.li`, the rail gets cramped past that. Add `rev` to `.split` to put the
+capture on the left.
+```html
+<section class="slide">
+  <div class="s-head"><div class="s-kicker">{{kicker}}</div><h2 class="s-title sm">{{titulo}}</h2></div>
+  <div class="s-body">
+    <div class="split">
+      <div class="rail">
+        <h4>{{rail_titulo}}</h4>
+        <p>{{rail_texto}}</p>
+        <div class="li"><span class="mk"></span><div>{{punto_1}}</div></div>
+        <div class="li"><span class="mk"></span><div>{{punto_2}}</div></div>
+        <div class="li"><span class="mk"></span><div>{{punto_3}}</div></div>
+      </div>
+      <div class="shot fill">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
+        <img src="assets/producto/admin/03-sesiones-e-ingresos.jpg" alt="Sesiones e ingresos">
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-terminal (flujo del conductor)
+The self-service terminal as a row of phone frames. Set the count class on `.phones` to
+match the number of `.step` children: `g3` (three, roomy) or `g5` (five, tight). Never
+more than five, and never a single phone alone on a slide.
+```html
+<section class="slide">
+  <div class="s-head"><div class="s-kicker">Experiencia del conductor</div><h2 class="s-title sm">{{titulo_flujo}}</h2></div>
+  <div class="s-body">
+    <div class="phones g3">
+      <div class="step">
+        <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+        <p class="cap"><b>1. Elige el cargador</b>{{paso_1}}</p>
+      </div>
+      <div class="step">
+        <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.png" alt="Metodo de pago"></div>
+        <p class="cap"><b>2. Paga</b>{{paso_2}}</p>
+      </div>
+      <div class="step">
+        <div class="phone"><img src="assets/producto/terminal/07-confirmacion.png" alt="Carga iniciada"></div>
+        <p class="cap"><b>3. Carga</b>{{paso_3}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## slide-dos-capturas
+Two panel captures side by side, each with a short caption.
+```html
+<section class="slide">
+  <div class="s-head"><div class="s-kicker">{{kicker}}</div><h2 class="s-title sm">{{titulo}}</h2></div>
+  <div class="s-body">
+    <div class="shots2">
+      <div>
+        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+        <p class="figcap">{{pie_1}}</p>
+      </div>
+      <div>
+        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/04-tarifas-y-precios.jpg" alt="Tarifas y precios"></div>
+        <p class="figcap">{{pie_2}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
+</section>
+```
+
+## Capturas como apoyo, sin diapositiva propia
+When the user wants screenshots as supporting imagery rather than a dedicated section, drop
+a `.shot fill` or a `.phone` into an existing block instead of adding slides. Two patterns
+that work:
+
+- Inside `slide-solucion`, replace the third `.scard` with a capture so the grid reads
+  claim, claim, proof.
+- Inside `slide-retorno`, put the return table in a `.split` rail and
+  `03-sesiones-e-ingresos.jpg` beside it, so the numbers sit next to the screen they come
+  from.
+
+```html
+<div class="split rev">
+  <div class="rail"><h4>{{titulo}}</h4><p>{{texto}}</p></div>
+  <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+</div>
 ```
 
 ## slide-cierre

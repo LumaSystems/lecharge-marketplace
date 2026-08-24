@@ -156,6 +156,48 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 
 .endblock .lbl { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 7.5pt; color: var(--faint); margin-bottom: 4px; }
 .endblock b { color: var(--ink); } .endblock .c p { font-size: 9pt; color: var(--ink-2); }
 
+/* ============================================================
+   PRODUCT SCREENSHOTS
+   Real captures live in assets/producto/. Read
+   assets/producto/CATALOGO.md to pick one, never open the images.
+   On A4 the page flows, so captures are width driven: they fill
+   their column and keep their own aspect ratio.
+   ============================================================ */
+
+/* a capture plus its caption is one atomic block, never split */
+.figure { margin: 16px 0; break-inside: avoid; }
+.figure.half { max-width: 62%; }
+
+/* ---------- .shot: a web capture in a browser frame ---------- */
+.shot {
+  border: 1px solid var(--hair); border-radius: 11px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px rgba(0,0,0,.07);
+  break-inside: avoid;
+}
+.shot .chrome { display: flex; align-items: center; gap: 5px; padding: 6px 10px; background: #f7f7f8; border-bottom: 1px solid var(--hair); }
+.shot .chrome i { width: 7px; height: 7px; border-radius: 50%; background: #dcdce0; display: block; }
+.shot .chrome .url { margin-left: 8px; font-family: var(--font-mono); font-size: 6.8pt; letter-spacing: .04em; color: var(--faint); }
+.shot img { display: block; width: 100%; height: auto; }
+
+/* ---------- .phone: a terminal capture in a device frame ---------- */
+.phone { border: 1px solid var(--hair); border-radius: 14px; padding: 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px rgba(0,0,0,.08); break-inside: avoid; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 11px; }
+
+/* row of terminal screens, each with its own caption */
+.phones { display: grid; gap: 14px; margin: 16px 0; break-inside: avoid; }
+.phones.g3 { grid-template-columns: repeat(3,1fr); }
+.phones.g4 { grid-template-columns: repeat(4,1fr); }
+.phones.g5 { grid-template-columns: repeat(5,1fr); }
+.phones .step .cap { font-size: 8.6pt; color: var(--ink-3); margin-top: 7px; text-align: center; line-height: 1.35; }
+.phones .step .cap b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+
+/* ---------- caption under any capture ---------- */
+.figcap { font-size: 9pt; color: var(--ink-3); line-height: 1.45; margin-top: 8px; }
+.figcap b { color: var(--ink); font-weight: 600; }
+
+/* ---------- two captures side by side ---------- */
+.shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; align-items: start; break-inside: avoid; }
+
 /* The page footer (proposal title + Confidencial + page number) is rendered by
    Chrome as a native PDF footer in the page margin, so it can never overlap
    content. See render-pdf.mjs. Do not add a fixed HTML footer here. */
