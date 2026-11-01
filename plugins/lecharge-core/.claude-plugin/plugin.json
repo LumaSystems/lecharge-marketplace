@@ -1,7 +1,7 @@
 {
   "name": "lecharge-core",
   "displayName": "LeCharge Core",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Orientation, brand rules, issue tracking, and CRM lead management for all LeCharge skills. Install this first.",
   "author": {
     "name": "LumaSystems"

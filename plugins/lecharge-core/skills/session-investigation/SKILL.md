@@ -67,6 +67,13 @@ Keep "the system reported this" apart from "we heard nothing". They need differe
   final messages come after the unplug.
 - **Sessions on `LM-0000000000011`, `LM-0000000000012` and other Sim201 chargers are simulators**,
   so the money and energy may be test data. Do not treat them as customer incidents.
+- **A session can have several payment attempts** after a decline. `payment_status` shows the
+  paid one, and `all_payment_attempts` lists them all. A failed attempt beside a paid one is
+  normal, not a double charge.
+- **Check nexo's raw frames before saying something never happened.** Search the charger id in
+  nexo around that time. Other services log later, and a search can miss a line, so "I did not
+  find it" is not "it did not happen". Say which one you mean.
+- **On OCPP 2.0.1, `Preparing` means a cable is plugged in**, including after a session ends.
 - **A log line is what one service believed at that moment.** If two services disagree, say so.
 - **Logs expire.** If the logs are gone, say that, and do not fill the gap with a guess.
 
