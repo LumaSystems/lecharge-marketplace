@@ -12,6 +12,27 @@ say exactly what a person should do and who should do it.
 This is not a checklist for known failures. Follow the evidence wherever it goes. Answer in
 the language of the person asking, usually Spanish.
 
+## Which connector holds which period
+
+LeCharge is moving its stations from the legacy services to a new platform, so there are two
+connectors. Pick the one for the period you are looking at, and say which one you used.
+
+| Connector | Holds | Ids |
+|---|---|---|
+| **LeCharge Ops** (legacy) | Everything before the stations cutover: apollo, matrix, nexo, delphi, iris | `CS-` numbers from apollo |
+| **LeCharge Platform** (new, `mcp.lecharge.co`; staging is `mcp.staging.lecharge.co`) | Everything on the new platform: in prod from the cutover on, plus the shadow reports during the shadow period; staging holds simulators and test data only | `CS-` ids resolve once the migration has filled them; otherwise the new platform's ids |
+
+- A session from before the cutover is only in **LeCharge Ops**. One from after it is only in
+  **LeCharge Platform**. On cutover day, check both.
+- The new connector has more tools (sites, payments, credits, drivers, terminals, alerts,
+  shadow reports). Its write tools (`stop_session`, `send_charger_command`) change real
+  chargers. Never use them while investigating. This skill is read only.
+- If only one connector is installed and the period belongs to the other, say so instead of
+  answering from the wrong one.
+
+The rest of this page describes the legacy services, so it applies to **LeCharge Ops**. On
+**LeCharge Platform**, call `list_services` for its services and log filters.
+
 ## How to work
 
 1. **Pin down the case.** Use `get_session` with a CS number. If you only have a charger or
