@@ -14,7 +14,7 @@ workspace in `plane_workspace_slug`, default `lecharge`). There is no browser si
 
 The tools are one per resource, each with an `action` parameter. Examples:
 
-- `workitem(action="list", project_id=..., pql='state__group = "started"')`
+- `workitem(action="list", project_id=..., pql='stateGroup = "started"')`
 - `workitem(action="create", project_id=..., name=...)`
 
 Look up the exact tool names and parameters the server offers instead of guessing them. For
@@ -37,8 +37,12 @@ infra or CI to `infra`) plus `Feature` or `Bug` as fits.
 Priorities: `urgent`, `high`, `medium`, `low`, `none`. Use the real value, never a number.
 
 Modules: use a Plane module for the grouping Linear called a project ("Landing Page",
-"Marketplace"). A cross-team initiative (for example a "Chint rollout") is ONE module with work
-items in OPS, COM and DEV, and blocking relations for the handoffs between them.
+"Marketplace"). A module belongs to one project. A cross-team initiative (for example a "Chint
+rollout") is one module of the same name in each project involved (OPS, COM and DEV), with
+blocking relations through `workitem_relation` for the handoffs between them.
+
+Labels are per project: look up the labels of the project you are filing in. If a label is
+missing there, say so and do not create it.
 
 Look up the real project, label, state and module ids with the list actions before creating or
 updating.
@@ -48,7 +52,7 @@ updating.
 - "Que tengo asignado?": list work items assigned to the current user, for example with a PQL
   filter on the assignee.
 - "Que sigue?": list open work items by priority, for the user or a project, for example
-  `state__group = "started"` ordered by priority.
+  `stateGroup = "started"` ordered by priority.
 - "Estado de <item>": look up a work item and summarize state, assignee, priority.
 - "Registra un seguimiento": create a work item in the right project, with the right label and
   module, confirming the details in Spanish before creating.
@@ -61,6 +65,5 @@ updating.
    Spanish, including the project, label, priority and module, and get a yes before calling a
    write action. Reads are free.
 3. Summarize results as a short Spanish list: work item name, state, priority, who owns it.
-4. If the plane server answers with an authentication error, the API token is missing or
-   wrong: ask the user to create a personal token in Plane (Profile settings, then Personal
-   access tokens) and set it in the plugin settings.
+4. If the plane tools fail with an auth error, tell the user to set their Plane token in the
+   plugin settings (create it in Plane, Profile settings, then Personal access tokens).

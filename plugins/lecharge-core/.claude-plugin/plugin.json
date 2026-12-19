@@ -30,7 +30,7 @@
       "title": "Plane API token",
       "description": "Personal API token from Plane, Profile settings, then Personal access tokens",
       "sensitive": true,
-      "required": true
+      "required": false
     },
     "plane_workspace_slug": {
       "type": "string",

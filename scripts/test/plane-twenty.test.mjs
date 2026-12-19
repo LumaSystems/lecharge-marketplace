@@ -28,7 +28,7 @@ test('.mcp.json declares plane (header auth) and twenty (OAuth), and keeps compo
 test('plugin.json userConfig, keywords and version for Plane and Twenty', async () => {
   const m = await readJSON(`${CORE}/.claude-plugin/plugin.json`);
   assert.equal(m.userConfig.plane_api_key.sensitive, true);
-  assert.equal(m.userConfig.plane_api_key.required, true);
+  assert.equal(m.userConfig.plane_api_key.required, false, 'a required token would block the whole plugin');
   assert.equal(m.userConfig.plane_workspace_slug.default, 'lecharge');
   assert.ok(m.userConfig.composio_api_key, 'composio_api_key stays');
   for (const k of ['plane', 'twenty']) assert.ok(m.keywords.includes(k), `keyword ${k}`);
@@ -44,6 +44,8 @@ for (const skill of ['tracking', 'crm']) {
     assert.match(md, /\bdescription:/);
     assert.equal(md.includes('—'), false, 'em dash found');
     assert.doesNotMatch(md, /COMPOSIO_|LINEAR_|ATTIO_/);
+    assert.doesNotMatch(md, /state__group/);
+    assert.match(md, /auth error/);
     assert.match(md, /Plane/);
     if (skill === 'crm') assert.match(md, /Twenty/);
   });

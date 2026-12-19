@@ -71,7 +71,7 @@ pipeline changed, the live lookup keeps this skill correct.
 4. Summarize results as a short Spanish list: client or deal, type, stage, owner, and the
    linked Plane work items with their state.
 5. If the twenty server asks to sign in, tell the user to complete the Google sign-in in the
-   browser. If the plane server answers with an authentication error, the API token is missing
-   or wrong (Plane, Profile settings, then Personal access tokens).
+   browser. If the plane tools fail with an auth error, tell the user to set their Plane token in
+   the plugin settings (create it in Plane, Profile settings, then Personal access tokens).
 
 For the Plane side (projects, labels, priorities, modules), follow `tracking` exactly.
