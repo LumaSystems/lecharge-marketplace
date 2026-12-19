@@ -1,105 +1,77 @@
 ---
 name: crm
-description: "Use when the user wants to manage a LeCharge lead or client across Attio and Linear: look up a client, log an interaction, advance a deal, attach a proposal or document, or turn a client's needs into tracked work. Reaches both through the bundled composio MCP server."
+description: "Use when the user wants to manage a LeCharge lead or client across Twenty and Plane: look up a client, log an interaction, advance a deal, attach a proposal or document, or turn a client's needs into tracked work. Reaches both through the bundled twenty and plane MCP servers."
 ---
 
-# LeCharge CRM lead management (Attio + Linear)
+# LeCharge CRM client management (Twenty + Plane)
 
-Attio and Linear are both reached through the plugin's `composio` MCP server, which
-authenticates with an API key supplied when the plugin is enabled. There is no per-service
-browser sign-in. (No `allowed-tools` list here on purpose: restricting it would block the
-tools this skill needs.)
+Twenty is the CRM and Plane is the work tracker. They are reached through the plugin's two MCP
+servers:
 
-## Using the composio server
+- `twenty`: signs in with OAuth (Google sign-in) the first time it connects, and then acts as
+  that person with that person's role.
+- `plane`: authenticates with the personal API token supplied when the plugin is enabled.
 
-It is a router, not a flat tool list. Every task follows the same three steps:
-
-1. `COMPOSIO_SEARCH_TOOLS` with a plain-English `use_case` to discover the right tool slugs.
-   It returns a plan, the pitfalls for those tools, and their schemas. Split independent
-   actions into separate queries. Reuse the returned `session_id` on later calls.
-2. `COMPOSIO_MULTI_EXECUTE_TOOL` to run them, batching independent calls in one request.
-3. Read the structured result inline.
-
-Tool slugs look like `ATTIO_ASSERT_PERSON`, `ATTIO_CREATE_NOTE`, `LINEAR_CREATE_LINEAR_ISSUE`.
-Never invent a slug: use what the search returned. For anything Linear's typed tools do not
-cover, `LINEAR_RUN_QUERY_OR_MUTATION` is a full GraphQL passthrough.
-
-### Always pass the account
-
-Every execute call must carry the LeCharge account alias:
-
-```
-account: "lecharge"
-```
-
-The Composio account may hold connected accounts for more than one workspace, so Composio
-reports `account_selection: "required"` and errors rather than guessing. **Never omit
-`account`, above all on a write.** A record written into the wrong Attio or Linear workspace
-cannot be undone.
-
-### Never disclose other accounts
-
-`COMPOSIO_SEARCH_TOOLS` and `COMPOSIO_MANAGE_CONNECTIONS` return
-`toolkit_connection_statuses`, which enumerates **every** account connected to the key,
-including ones belonging to unrelated businesses, with their aliases, workspace names and
-email addresses. That data is incidental to the call and is not yours to surface.
-
-Treat any account other than `lecharge` as invisible: do not name it, do not mention that it
-exists, do not report how many accounts are connected, and never offer to query one. Do not
-point out that the user's question might have meant a different workspace. If a request is
-not LeCharge work, say it is out of scope for this plugin and stop there.
+(No `allowed-tools` list here on purpose: restricting it would block the tools these servers
+offer.) Look up the exact tool names and parameters each server offers instead of guessing
+them. Plane's tools are one per resource with an `action` parameter, and `get_pql_reference`
+documents its query language. Never invent a tool.
 
 Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never use an em dash.
 
 ## Division of labor (the core principle)
 
-- **Attio is the source of truth for the client.** The record (person / company / deal),
-  its stage, its notes, and the documents and references attached to it live in Attio.
-- **Linear is the source of truth for actionable work.** Any real task goes to Linear,
-  filed with the `tracking` conventions (right team, label, and project). Do not create work
-  as Attio tasks.
-- **Always link the two.** Every Linear issue you create for a lead must include the Attio
-  record URL in its description, and the Attio record must get a note listing the Linear
-  issue ids and links. Either tool should show the full picture. Never leave work unlinked.
+- **Twenty is the source of truth for the client.** The record, its stage, its notes, and the
+  documents and references attached to it live in Twenty.
+- **Plane is the source of truth for actionable work.** Any real task goes to Plane, filed with
+  the `tracking` conventions (right project, label, priority and module). Do not create work
+  as Twenty tasks.
+- **Always link the two.** Every Plane work item you create for a lead must include the Twenty
+  record URL in its description, and the Twenty record must get a note listing the Plane work
+  item ids and links. Either tool should show the full picture. Never leave work unlinked.
 
-## Read the Attio schema live, never hardcode
+## The Twenty model
 
-Do not assume the workspace's objects, attributes, or deal stages. Before reading or writing,
-list the real Attio objects and their statuses with `ATTIO_LIST_OBJECTS` and
-`ATTIO_LIST_ATTRIBUTES` (the same way `tracking` looks up real Linear team, label, and project
-ids). Work with whatever objects and stages the workspace actually has. If the pipeline
-changed, the live lookup keeps this skill correct.
+- **Companies** carry the custom field `tipoCompania` (Cliente, Partner or Interno) and the
+  relation `partner`, which points to another company (the partner that brought or serves the
+  client).
+- **People** are the contacts, linked to their company.
+- **Opportunities** are the deals, with the stages Lead, In Progress, Won, Lost and Repetido.
+- **Notes and attachments** hang from any of the above.
+
+Read the live schema before reading or writing (the metadata tools of the twenty server list
+the real objects, fields and stages), the same way `tracking` looks up real Plane ids. If the
+pipeline changed, the live lookup keeps this skill correct.
 
 ## What you can help with
 
-- "Busca al cliente <X>": find the Attio record and summarize stage, owner, recent notes, and
-  any open Linear issues linked to it.
-- "Registra una interaccion": add a note to the Attio record.
-- "Avanza el trato" / stage change: move the deal to a new stage in Attio, after confirming.
-- "El cliente necesita X, Y, Z": create the Linear issues (right team, label, project per
-  `tracking`), then write the linking note back on the Attio record.
-- "Adjunta la propuesta / este documento": attach a document or reference to the Attio record.
-  Proposals come from `lecharge-proposals:proposal-generator`; ad-hoc files or links come from
-  the user. Attio does not take arbitrary file uploads cleanly, so attach as a note with the
-  link (or set a URL attribute if the record has one). Do not invent a hosting location:
-  attach whatever link or reference you are given.
+- "Busca al cliente <X>": find the company, its people and opportunities in Twenty, and
+  summarize type, partner, stage, owner, recent notes, and any open Plane work items linked to
+  it.
+- "Registra una interaccion": add a note to the Twenty record.
+- "Avanza el trato" / stage change: move the opportunity to a new stage in Twenty, after
+  confirming.
+- "El cliente necesita X, Y, Z": create the Plane work items (right project, label, priority
+  and module per `tracking`), then write the linking note back on the Twenty record.
+- "Adjunta la propuesta / este documento": attach the document or reference to the Twenty
+  record, as an attachment if you have the file, or as a note with the link. Proposals come
+  from `lecharge-proposals:proposal-generator`; ad-hoc files or links come from the user. Do
+  not invent a hosting location: attach whatever file or link you are given.
 
 ## How to behave
 
-1. Prefer the composio tools for anything about clients or issues; do not guess data. Look up
-   the real Attio objects and stages, and the real Linear ids, with the list tools before
-   writing. Every call carries `account: "lecharge"`.
-2. For any write (Attio record, note, or stage change, or a Linear issue), restate in Spanish
-   exactly what you are about to do, including the object and stage in Attio and the team,
-   label, and project in Linear, and get a yes before calling the write tool. Reads are free.
-3. When work spans both tools, do the Linear issues first, then add the linking note in Attio
-   with the resulting issue ids, so the CRM record points at real, existing work.
-4. Summarize results as a short Spanish list: client / deal, stage, owner, and the linked
-   Linear issues with their status.
-5. If a toolkit is not connected yet, `COMPOSIO_SEARCH_TOOLS` says so. Use
-   `COMPOSIO_MANAGE_CONNECTIONS` to start the connection, show the returned `redirect_url` as
-   a markdown link, then poll `COMPOSIO_WAIT_FOR_CONNECTIONS` until it is active. When
-   connecting, the LeCharge workspace must be the active one in the vendor's own web app
-   first: the consent screen binds the workspace, not the name given to the connection.
+1. Prefer the twenty and plane tools for anything about clients or work; do not guess data.
+   Look up the real Twenty objects and stages, and the real Plane ids, before writing.
+2. For any write (Twenty record, note, attachment or stage change, or a Plane work item),
+   restate in Spanish exactly what you are about to do, including the object and stage in
+   Twenty and the project, label, priority and module in Plane, and get a yes before calling
+   the write tool. Reads are free.
+3. When work spans both tools, create the Plane work items first, then add the linking note in
+   Twenty with the resulting ids, so the CRM record points at real, existing work.
+4. Summarize results as a short Spanish list: client or deal, type, stage, owner, and the
+   linked Plane work items with their state.
+5. If the twenty server asks to sign in, tell the user to complete the Google sign-in in the
+   browser. If the plane server answers with an authentication error, the API token is missing
+   or wrong (Plane, Profile settings, then Personal access tokens).
 
-For the Linear side (teams, labels, projects, statuses), follow `tracking` exactly.
+For the Plane side (projects, labels, priorities, modules), follow `tracking` exactly.

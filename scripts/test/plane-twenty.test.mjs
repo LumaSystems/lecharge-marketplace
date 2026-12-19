@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (p) => readFile(path.join(root, p), 'utf8');
+const readJSON = async (p) => JSON.parse(await read(p));
+const CORE = 'plugins/lecharge-core';
+
+test('.mcp.json declares plane (header auth) and twenty (OAuth), and keeps composio', async () => {
+  const mcp = await readJSON(`${CORE}/.mcp.json`);
+  const plane = mcp.mcpServers?.plane;
+  assert.ok(plane, 'missing mcpServers.plane');
+  assert.equal(plane.type, 'http');
+  assert.equal(plane.url, 'https://plane-mcp.lecharge.co/http/api-key/mcp');
+  assert.equal(plane.headers?.Authorization, 'Bearer ${user_config.plane_api_key}');
+  assert.equal(plane.headers?.['X-Workspace-slug'], '${user_config.plane_workspace_slug}');
+  const twenty = mcp.mcpServers?.twenty;
+  assert.ok(twenty, 'missing mcpServers.twenty');
+  assert.equal(twenty.type, 'http');
+  assert.equal(twenty.url, 'https://crm.lecharge.co/mcp');
+  assert.equal(twenty.headers, undefined, 'twenty is OAuth only, no header');
+  assert.ok(mcp.mcpServers?.composio?.url, 'composio stays until the parallel period ends');
+});
+
+test('plugin.json userConfig, keywords and version for Plane and Twenty', async () => {
+  const m = await readJSON(`${CORE}/.claude-plugin/plugin.json`);
+  assert.equal(m.userConfig.plane_api_key.sensitive, true);
+  assert.equal(m.userConfig.plane_api_key.required, true);
+  assert.equal(m.userConfig.plane_workspace_slug.default, 'lecharge');
+  assert.ok(m.userConfig.composio_api_key, 'composio_api_key stays');
+  for (const k of ['plane', 'twenty']) assert.ok(m.keywords.includes(k), `keyword ${k}`);
+  assert.equal(m.mcpServers, './.mcp.json');
+  const [maj, min] = m.version.split('.').map(Number);
+  assert.ok(maj > 0 || min >= 6, `version ${m.version} not bumped to 0.6.0 or later`);
+});
+
+for (const skill of ['tracking', 'crm']) {
+  test(`${skill} SKILL.md uses Plane/Twenty only, no em dash, no vendor slugs`, async () => {
+    const md = await read(`${CORE}/skills/${skill}/SKILL.md`);
+    assert.match(md, new RegExp(`^---[\\s\\S]*\\bname:\\s*${skill}\\b`, 'm'));
+    assert.match(md, /\bdescription:/);
+    assert.equal(md.includes('—'), false, 'em dash found');
+    assert.doesNotMatch(md, /COMPOSIO_|LINEAR_|ATTIO_/);
+    assert.match(md, /Plane/);
+    if (skill === 'crm') assert.match(md, /Twenty/);
+  });
+}

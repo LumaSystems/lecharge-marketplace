@@ -6,6 +6,18 @@
       "headers": {
         "x-consumer-api-key": "${user_config.composio_api_key}"
       }
+    },
+    "plane": {
+      "type": "http",
+      "url": "https://plane-mcp.lecharge.co/http/api-key/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.plane_api_key}",
+        "X-Workspace-slug": "${user_config.plane_workspace_slug}"
+      }
+    },
+    "twenty": {
+      "type": "http",
+      "url": "https://crm.lecharge.co/mcp"
     }
   }
 }

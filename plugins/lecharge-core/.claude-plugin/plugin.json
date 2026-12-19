@@ -1,8 +1,8 @@
 {
   "name": "lecharge-core",
   "displayName": "LeCharge Core",
-  "version": "0.5.2",
-  "description": "Orientation, brand rules, issue tracking, and CRM lead management for all LeCharge skills. Install this first.",
+  "version": "0.6.0",
+  "description": "Orientation, brand rules, work tracking in Plane, and CRM client management in Twenty for all LeCharge skills. Install this first.",
   "author": {
     "name": "LumaSystems"
   },
@@ -11,6 +11,8 @@
     "lecharge",
     "orientation",
     "brand",
+    "plane",
+    "twenty",
     "linear",
     "attio",
     "crm"
@@ -22,6 +24,19 @@
       "description": "From your Composio dashboard under Sessions & API Key (starts with ck_). Enables the composio connector, which reaches LeCharge's Attio and Linear with header auth instead of OAuth.",
       "sensitive": true,
       "required": true
+    },
+    "plane_api_key": {
+      "type": "string",
+      "title": "Plane API token",
+      "description": "Personal API token from Plane, Profile settings, then Personal access tokens",
+      "sensitive": true,
+      "required": true
+    },
+    "plane_workspace_slug": {
+      "type": "string",
+      "title": "Plane workspace slug",
+      "description": "Slug of the LeCharge workspace in Plane",
+      "default": "lecharge"
     }
   },
   "mcpServers": "./.mcp.json"

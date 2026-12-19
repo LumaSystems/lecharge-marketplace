@@ -9,8 +9,8 @@ on-brand client **proposals** using the LeCharge design system.
   (landing library), `proposal-doc.css` (vertical A4 chassis), `proposal-deck.css` (landscape
   16:9 chassis), `sprite.svg`, `brand/` (logo SVGs), and `COMPONENTS.md` (block catalog for
   both proposal formats).
-- `plugins/lecharge-core/` orientation (`using-lecharge`) plus Linear issue tracking
-  (`tracking` and a bundled Linear MCP server). Install this first.
+- `plugins/lecharge-core/` orientation (`using-lecharge`) plus Plane work tracking and Twenty CRM
+  (`tracking`, `crm` and bundled Plane and Twenty MCP servers). Install this first.
 - `plugins/lecharge-proposals/` proposal generator: asks whether the client wants a vertical
   document or a landscape deck, then walks a conversation from content to HTML to PDF via
   headless Chrome.
