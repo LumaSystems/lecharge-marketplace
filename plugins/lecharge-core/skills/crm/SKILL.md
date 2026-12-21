@@ -1,6 +1,6 @@
 ---
 name: crm
-description: "Use when the user wants to manage a LeCharge lead or client in Twenty (the CRM): look up a client, log an interaction, advance a deal, attach a proposal or document, or create tasks for a lead or client (call back, send a proposal, visit, quote). Tasks about a lead or client are Twenty Tasks. Product or dev work is handed off to Plane through tracking. Reaches both through the bundled twenty and plane MCP servers."
+description: "Use when the user wants to manage a LeCharge lead or client in Twenty (the CRM): look up a client, log an interaction, advance a deal, attach a proposal or document, list their own open tasks, or create tasks for a lead or client (call back, send a proposal, visit, quote). Triggers in Spanish: tarea, seguimiento, llamar, cliente, lead. Tasks about a lead or client are Twenty Tasks. Product or dev work is handed off to Plane through tracking. Reaches both through the bundled twenty and plane MCP servers."
 ---
 
 # LeCharge CRM client management (Twenty)
@@ -30,8 +30,7 @@ Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never 
   client's need is really product or dev work (a feature, a bug, an integration), hand it off
   to `tracking` to create the Plane work item. Do not create Plane work items for lead work.
 - **Link back, without personal data.** When you hand work off to Plane, add a note on the
-  Twenty record with the Plane work item URL. Do not copy personal data (names, phones,
-  emails) into the Plane item: describe the need generically.
+  Twenty record with the Plane work item URL. Never copy personal data (names, emails, phones) of leads or clients into Plane; link back to the Twenty record instead.
 
 ## The Twenty model
 
@@ -42,12 +41,26 @@ Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never 
 - **Opportunities** are the deals, with the stages Lead, In Progress, Won, Lost and Repetido.
 - **Notes and attachments** hang from any of the above.
 
-Read the live schema before reading or writing (the metadata tools of the twenty server list
-the real objects, fields and stages), the same way `tracking` looks up real Plane ids. If the
-pipeline changed, the live lookup keeps this skill correct.
+Read the live schema before reading or writing: call `get_workspace_schema` (objects, fields,
+relations and select values in one call), the same way `tracking` looks up real Plane ids.
+`get_tool_catalog` is the fallback. If the pipeline changed, the live lookup keeps this skill
+correct.
+
+## Twenty tool names
+
+Record tools follow the grammar `{operation}_{object}`, for example `find_many_people`. The
+operations are `find_one`, `find_many`, `create_one`, `create_many`, `update_one`,
+`update_many` and `delete_one`. Build the name from that grammar for `task`, `taskTarget`,
+`note` and `noteTarget`, and confirm it with `learn_tools` (pass your guessed name and it
+returns the closest real names) before the first write. Never invent a tool.
+
+To create a task: create the `task` first, then one `taskTarget` record per company, person or
+opportunity it is linked to. A note works the same way with `note` and `noteTarget`.
 
 ## What you can help with
 
+- "Qué tareas tengo?": list the current workspace member's open Twenty Tasks across clients,
+  with due date and the company, person or opportunity each is linked to, soonest due first.
 - "Busca al cliente <X>": find the company, its people and opportunities in Twenty, and
   summarize type, partner, stage, owner, recent notes, open tasks, and any linked Plane work
   item URLs.
@@ -59,10 +72,11 @@ pipeline changed, the live lookup keeps this skill correct.
   to the company, person or opportunity through the task targets. If one of the needs is
   product or dev work, hand that one to `tracking` for a Plane work item, then add a note on
   the Twenty record with the Plane item URL.
-- "Adjunta la propuesta / este documento": attach the document or reference to the Twenty
-  record, as an attachment if you have the file, or as a note with the link. Proposals come
-  from `lecharge-proposals:proposal-generator`; ad-hoc files or links come from the user. Do
-  not invent a hosting location: attach whatever file or link you are given.
+- "Adjunta la propuesta / este documento": add a note on the Twenty record with the link to
+  the document (the default). Do not try to attach files: Twenty attachments need a file
+  upload that the MCP may not offer. Proposals come from
+  `lecharge-proposals:proposal-generator`; ad-hoc links come from the user. Do not invent a
+  hosting location: use whatever link you are given.
 
 ## How to behave
 

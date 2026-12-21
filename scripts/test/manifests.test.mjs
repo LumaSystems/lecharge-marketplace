@@ -45,9 +45,12 @@ test('crm SKILL.md has required frontmatter and no em dash', async () => {
   assert.equal(md.includes('—'), false, 'em dash found in SKILL.md');
 });
 
-test('lecharge-core reaches Linear and Attio through the composio server', async () => {
+test('lecharge-core keeps the legacy composio server, optional and not required', async () => {
   const mcp = await readJSON('plugins/lecharge-core/.mcp.json');
   assert.ok(mcp.mcpServers?.composio?.url, 'composio MCP server missing');
   const manifest = await readJSON('plugins/lecharge-core/.claude-plugin/plugin.json');
   assert.ok(manifest.userConfig?.composio_api_key, 'composio_api_key userConfig missing');
+  assert.equal(manifest.userConfig.composio_api_key.required, false);
+  assert.match(manifest.userConfig.composio_api_key.description, /legacy/i);
+  assert.match(manifest.userConfig.composio_api_key.description, /not used by any skill/);
 });

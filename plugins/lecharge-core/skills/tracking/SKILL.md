@@ -1,12 +1,14 @@
 ---
 name: tracking
-description: "Use when the user wants to track their work in Plane: what is assigned to me, what is next by priority, the status of a work item, or logging a follow-up (creating or updating a work item). Reaches Plane through the bundled plane MCP server."
+description: "Use when the user wants to track their work in Plane: what is assigned to me, what is next by priority, the status of a work item, or logging a follow-up (creating or updating a work item). Not for lead or client tasks (those are Twenty tasks, via crm). Reaches Plane through the bundled plane MCP server."
 ---
 
 # LeCharge work tracking (Plane)
 
 Plane is for dev and all other work that is not tied to a specific lead or client. Tasks about
-a lead or client belong in Twenty (via `crm`), not Plane.
+a lead or client belong in Twenty (via `crm`), not Plane. Never copy personal data (names,
+emails, phones) of leads or clients into Plane; link back to the Twenty record instead. If the
+user asks "what is assigned to me" or to log a follow-up for a client, route it to `crm`.
 
 Plane is reached through the plugin's `plane` MCP server, which authenticates with the
 personal API token each person supplies when the plugin is enabled (`plane_api_key`, with the
@@ -54,9 +56,10 @@ updating.
 - "Que tengo asignado?": list work items assigned to the current user, for example with a PQL
   filter on the assignee.
 - "Que sigue?": list open work items by priority, for the user or a project, for example
-  `stateGroup = "started"` ordered by priority.
+  `stateGroup IN openStates()` ordered by priority (see `get_pql_reference`).
 - "Estado de <item>": look up a work item and summarize state, assignee, priority.
-- "Registra un seguimiento": create a work item in the right project, with the right label and
+- "Registra un seguimiento" (for dev or other non-lead work; a follow-up for a client goes to
+  `crm`): create a work item in the right project, with the right label and
   module, confirming the details in Spanish before creating.
 - "Marca como listo" / state change: update the work item's state, after confirming.
 

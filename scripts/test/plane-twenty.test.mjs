@@ -32,6 +32,8 @@ test('plugin.json userConfig, keywords and version for Plane and Twenty', async 
   assert.equal(m.userConfig.plane_workspace_slug.default, 'lecharge');
   assert.ok(m.userConfig.composio_api_key, 'composio_api_key stays');
   for (const k of ['plane', 'twenty']) assert.ok(m.keywords.includes(k), `keyword ${k}`);
+  for (const k of ['linear', 'attio']) assert.ok(!m.keywords.includes(k), `keyword ${k} dropped`);
+  assert.equal(m.userConfig.composio_api_key.required, false, 'legacy composio key is optional');
   assert.equal(m.mcpServers, './.mcp.json');
   const [maj, min] = m.version.split('.').map(Number);
   assert.ok(maj > 0 || min >= 6, `version ${m.version} not bumped to 0.6.0 or later`);
@@ -77,4 +79,32 @@ test('using-lecharge routes lead tasks to Twenty and has no Attio or Linear', as
   const md = await read(`${CORE}/skills/using-lecharge/SKILL.md`);
   assert.doesNotMatch(md, /attio|linear/i);
   assert.match(md, /Twenty Tasks/);
+});
+
+const PD = /Never copy personal data \(names, emails, phones\) of leads or clients into Plane; link back to the Twenty record instead\./;
+const flat = (md) => md.replace(/\s+/g, ' ');
+const desc = (md) => md.match(/^description: "(.*)"$/m)[1];
+
+test('both skills carry the full personal-data rule', async () => {
+  for (const skill of ['crm', 'tracking']) {
+    assert.match(flat(await read(`${CORE}/skills/${skill}/SKILL.md`)), PD, skill);
+  }
+});
+
+test('tracking description has the Twenty boundary and routes client follow-ups to crm', async () => {
+  const md = await read(`${CORE}/skills/tracking/SKILL.md`);
+  assert.match(desc(md), /Not for lead or client tasks \(those are Twenty tasks, via crm\)/);
+  assert.match(flat(md), /route it to `crm`/);
+  assert.match(md, /stateGroup IN openStates\(\)/);
+});
+
+test('crm description has Spanish triggers; body names the Twenty tool grammar and task flow', async () => {
+  const md = await read(`${CORE}/skills/crm/SKILL.md`);
+  for (const t of ['tarea', 'seguimiento', 'llamar', 'cliente', 'lead']) assert.match(desc(md), new RegExp(t), t);
+  assert.match(md, /learn_tools/);
+  assert.match(md, /get_workspace_schema/);
+  assert.match(md, /\{operation\}_\{object\}/);
+  assert.match(md, /taskTarget/);
+  assert.match(md, /Qué tareas tengo\?/);
+  assert.doesNotMatch(md, /as an attachment if you have the file/);
 });

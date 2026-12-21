@@ -13,17 +13,15 @@
     "brand",
     "plane",
     "twenty",
-    "linear",
-    "attio",
     "crm"
   ],
   "userConfig": {
     "composio_api_key": {
       "type": "string",
-      "title": "Composio API key",
-      "description": "From your Composio dashboard under Sessions & API Key (starts with ck_). Enables the composio connector, which reaches LeCharge's Attio and Linear with header auth instead of OAuth.",
+      "title": "Composio API key (legacy)",
+      "description": "Legacy: Attio and Linear, read-only until the T0+14-day decommission; not used by any skill. Optional (starts with ck_).",
       "sensitive": true,
-      "required": true
+      "required": false
     },
     "plane_api_key": {
       "type": "string",
