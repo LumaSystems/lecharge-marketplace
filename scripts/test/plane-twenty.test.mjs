@@ -50,3 +50,31 @@ for (const skill of ['tracking', 'crm']) {
     if (skill === 'crm') assert.match(md, /Twenty/);
   });
 }
+
+for (const skill of ['tracking', 'crm']) {
+  test(`${skill} SKILL.md has no Attio or Linear reference`, async () => {
+    const md = await read(`${CORE}/skills/${skill}/SKILL.md`);
+    assert.doesNotMatch(md, /attio|linear/i);
+  });
+}
+
+test('crm creates Twenty Tasks on the record and hands dev work to tracking', async () => {
+  const md = await read(`${CORE}/skills/crm/SKILL.md`);
+  assert.match(md, /Twenty Tasks?/);
+  assert.match(md, /task targets/i);
+  assert.match(md, /`tracking`/);
+  assert.match(md, /Do not create Plane work items for lead work/);
+  assert.match(md, /without|Do not copy personal data/i);
+});
+
+test('tracking says lead and client tasks go to Twenty', async () => {
+  const md = await read(`${CORE}/skills/tracking/SKILL.md`);
+  assert.match(md, /lead or client[\s\S]{0,40}Twenty/);
+  assert.match(md, /not Plane/);
+});
+
+test('using-lecharge routes lead tasks to Twenty and has no Attio or Linear', async () => {
+  const md = await read(`${CORE}/skills/using-lecharge/SKILL.md`);
+  assert.doesNotMatch(md, /attio|linear/i);
+  assert.match(md, /Twenty Tasks/);
+});

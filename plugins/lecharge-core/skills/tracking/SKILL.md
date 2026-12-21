@@ -5,6 +5,9 @@ description: "Use when the user wants to track their work in Plane: what is assi
 
 # LeCharge work tracking (Plane)
 
+Plane is for dev and all other work that is not tied to a specific lead or client. Tasks about
+a lead or client belong in Twenty (via `crm`), not Plane.
+
 Plane is reached through the plugin's `plane` MCP server, which authenticates with the
 personal API token each person supplies when the plugin is enabled (`plane_api_key`, with the
 workspace in `plane_workspace_slug`, default `lecharge`). There is no browser sign-in. (No
@@ -25,7 +28,7 @@ Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never 
 
 ## LeCharge Plane conventions (apply these when filing or updating)
 
-Projects (they replace the old Linear teams):
+Projects:
 - `DEV` (Dev, today's LEC), `OPS` (Operations) and `COM` (Commercial).
 - File each work item in the project that owns the work. If the target project is missing,
   file in DEV and say so, do not invent a project.
@@ -36,8 +39,7 @@ infra or CI to `infra`) plus `Feature` or `Bug` as fits.
 
 Priorities: `urgent`, `high`, `medium`, `low`, `none`. Use the real value, never a number.
 
-Modules: use a Plane module for the grouping Linear called a project ("Landing Page",
-"Marketplace"). A module belongs to one project. A cross-team initiative (for example a "Chint
+Modules: use a Plane module to group related work ("Landing Page", "Marketplace"). A module belongs to one project. A cross-team initiative (for example a "Chint
 rollout") is one module of the same name in each project involved (OPS, COM and DEV), with
 blocking relations through `workitem_relation` for the handoffs between them.
 

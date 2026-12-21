@@ -30,11 +30,13 @@ and `proposal-deck.css`, `sprite.svg`, `brand/` logos, and `COMPONENTS.md`).
   use `lecharge-proposals:proposal-generator`.
 - The user wants to **edit the landing site**: a new blog post, a new landing section,
   a copy change on lecharge.co: use `lecharge-landing:landing-editor`.
-- The user wants to **track work**: what is assigned to me, what is next, issue status,
-  logging a follow-up in Plane: use `lecharge-core:tracking`.
-- The user wants to **manage a lead or client** (CRM): look up a client, log an interaction,
-  advance a deal, attach a proposal or document, or turn a client's needs into tracked work
-  across Twenty and Plane: use `lecharge-core:crm`.
+- The user wants to **track dev or other non-lead work**: what is assigned to me, what is next,
+  work item status, logging a follow-up in Plane: use `lecharge-core:tracking`.
+- The user wants to **manage a lead or client** (CRM) in Twenty: look up a client, log an
+  interaction, advance a deal, attach a proposal or document, or create tasks for a lead or
+  client (call back, send a proposal, visit, quote), which are Twenty Tasks: use
+  `lecharge-core:crm`. Sales and commercial tasks go in Twenty; Plane is for dev and all other
+  work not tied to a specific lead or client.
 - The user asks **why something failed or behaved strangely**: a charging session, payment, charger,
   invoice or message (for example "why was CS-743 cancelled?"): use `lecharge-core:session-investigation`.
 - The user wants to **change the tooling itself**: add or edit a skill, add a plugin, change
