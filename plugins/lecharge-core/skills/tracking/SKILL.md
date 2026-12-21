@@ -8,7 +8,7 @@ description: "Use when the user wants to track their work in Plane: what is assi
 Plane is for dev and all other work that is not tied to a specific lead or client. Tasks about
 a lead or client belong in Twenty (via `crm`), not Plane. Never copy personal data (names,
 emails, phones) of leads or clients into Plane; link back to the Twenty record instead. If the
-user asks "what is assigned to me" or to log a follow-up for a client, route it to `crm`.
+user asks for their client or lead tasks, or to log a follow-up for a client, route it to `crm`.
 
 Plane is reached through the plugin's `plane` MCP server, which authenticates with the
 personal API token each person supplies when the plugin is enabled (`plane_api_key`, with the
