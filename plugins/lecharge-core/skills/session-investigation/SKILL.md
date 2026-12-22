@@ -42,9 +42,10 @@ Read tools:
 
 - `list_services`: services and their log filters. Call it first on a new question.
 - `get_session`, `find_sessions`, `get_session_timeline`: the session and its story across services.
-- `search_logs`: Cloud Logging search across services.
+- `search_logs`: Cloud Logging search across services (ADMIN only).
 - `get_session_frames`: raw OCPP frames (ADMIN only).
-- `find_payments`, `get_payment`, `driver_payments`, `payment_review_queue`, `get_credit`, `get_driver`: money and drivers.
+- `find_payments`, `get_payment`, `payment_review_queue`, `get_credit`, `get_driver`: money and drivers.
+- `driver_payments`: a driver's payments by phone (ADMIN only).
 - `find_chargers`, `get_charger`, `find_sites`, `get_site`, `get_terminal`, `terminal_events`: hardware.
 - `list_alerts`, `get_notes`: alerts and notes.
 
@@ -58,7 +59,7 @@ Tool availability can differ by role and release, so go by the tools you actuall
    the last digits of a phone, use `find_sessions`. Ask only if you cannot find it.
 2. **Read the story.** Use `get_session_timeline`. It follows the session and transaction ids
    through all services, oldest first.
-3. **Widen.** Use `search_logs`. Some lines name only the charger, so search the charger id
+3. **Widen.** Use `search_logs` (ADMIN; without it, say which logs an ADMIN should check). Some lines name only the charger, so search the charger id
    around the key times. Use `service` to focus, or leave it empty to search everything. The
    `filter` argument takes any Cloud Logging filter, such as `severity>=ERROR`.
 4. **Check the live state** with `get_charger` (or `get_terminal`, `get_site`) if the question is about right now.
