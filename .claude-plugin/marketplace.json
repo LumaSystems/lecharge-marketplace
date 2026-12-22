@@ -8,7 +8,7 @@
     {
       "name": "lecharge-core",
       "source": "./plugins/lecharge-core",
-      "description": "Orientation, brand rules, Plane work tracking, and Twenty CRM. Install first."
+      "description": "Orientation, brand rules, the LeCharge MCP (platform investigation), Plane work tracking, and Twenty CRM. Install first."
     },
     {
       "name": "lecharge-proposals",

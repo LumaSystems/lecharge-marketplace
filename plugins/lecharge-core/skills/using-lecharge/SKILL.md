@@ -38,11 +38,20 @@ and `proposal-deck.css`, `sprite.svg`, `brand/` logos, and `COMPONENTS.md`).
   `lecharge-core:crm`. Sales and commercial tasks go in Twenty; Plane is for dev and all other
   work not tied to a specific lead or client.
 - The user asks **why something failed or behaved strangely**: a charging session, payment, charger,
-  invoice or message (for example "why was CS-743 cancelled?"): use `lecharge-core:session-investigation`.
+  invoice or message (for example "why was CS-743 cancelled?"): use `lecharge-core:session-investigation`,
+  which reads the bundled `lecharge` MCP server (new platform) and the legacy LeCharge Ops
+  connector for sessions before the cutover.
 - The user wants to **change the tooling itself**: add or edit a skill, add a plugin, change
   the design system, or release so Cowork picks it up: use `lecharge-core:marketplace`.
 
 If the intent is ambiguous, ask one clarifying question, then route.
+
+## First use
+
+This plugin bundles three MCP servers: `lecharge` (platform data), `twenty` (CRM) and `plane`
+(work tracking). On first use of `lecharge`, sign in with your @lecharge.co Google account;
+the tools you see follow your Hermes role (ADMIN, COMERCIAL or LECTOR). `twenty` signs in the
+same way. `plane` uses the API token set when the plugin is enabled.
 
 ## How to behave
 

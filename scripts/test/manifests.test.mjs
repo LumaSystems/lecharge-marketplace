@@ -54,3 +54,12 @@ test('lecharge-core keeps the legacy composio server, optional and not required'
   assert.match(manifest.userConfig.composio_api_key.description, /legacy/i);
   assert.match(manifest.userConfig.composio_api_key.description, /not used by any skill/);
 });
+
+test('lecharge-core bundles the lecharge, twenty and plane MCP servers; lecharge has no headers', async () => {
+  const mcp = await readJSON('plugins/lecharge-core/.mcp.json');
+  for (const k of ['lecharge', 'twenty', 'plane']) assert.ok(mcp.mcpServers?.[k], `missing mcpServers.${k}`);
+  const lc = mcp.mcpServers.lecharge;
+  assert.equal(lc.type, 'http');
+  assert.equal(lc.url, 'https://mcp.lecharge.co/mcp');
+  assert.equal(lc.headers, undefined, 'lecharge uses OAuth, no headers');
+});

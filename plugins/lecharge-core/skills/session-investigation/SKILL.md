@@ -1,54 +1,78 @@
 ---
 name: session-investigation
-description: Use when someone asks why a charging session, payment, charger, invoice, WhatsApp message or anything else on the LeCharge platform failed or behaved strangely (por que fallo, se cancelo, no cargo, no llego la factura, CS-743). Investigates across every service through the LeCharge Ops connector. Read only.
+description: Use when someone asks why a charging session, payment, charger, invoice, WhatsApp message or anything else on the LeCharge platform failed or behaved strangely (por que fallo, se cancelo, no cargo, no llego la factura, CS-743). Investigates across every service through the bundled LeCharge MCP server (new platform) or the legacy LeCharge Ops connector (sessions before the cutover). Read only.
 ---
 
 # Investigating anything on the LeCharge platform
 
-You have read-only access through the **LeCharge Ops** connector: logs from every service,
-plus session, payment and charger records. You cannot change anything, so to fix something,
-say exactly what a person should do and who should do it.
+You investigate through the **`lecharge`** MCP server bundled with this plugin (the new
+platform, prod, `https://mcp.lecharge.co/mcp`): logs from every service, plus session,
+payment, charger, site, terminal and alert records. Sign in on first use with your own
+@lecharge.co Google account. The tools you see follow your Hermes role (ADMIN, COMERCIAL or
+LECTOR), so some tools below may be missing for you.
+
+This skill is read only. Do not call a write tool unless the person explicitly asks for that
+change. When something needs fixing, say exactly what a person should do and who should do it.
 
 This is not a checklist for known failures. Follow the evidence wherever it goes. Answer in
 the language of the person asking, usually Spanish.
 
 ## Which connector holds which period
 
-LeCharge is moving its stations from the legacy services to a new platform, so there are two
-connectors. Pick the one for the period you are looking at, and say which one you used.
+LeCharge moved its stations from the legacy services to a new platform, so there are two
+sources. Pick the one for the period you are looking at, and say which one you used.
 
-| Connector | Holds | Ids |
+| Source | Holds | Ids |
 |---|---|---|
-| **LeCharge Ops** (legacy) | Everything before the stations cutover: apollo, matrix, nexo, delphi, iris | `CS-` numbers from apollo |
-| **LeCharge Platform** (new, `mcp.lecharge.co`; staging is `mcp.staging.lecharge.co`) | Everything on the new platform: in prod from the cutover on, plus the shadow reports during the shadow period; staging holds simulators and test data only | `CS-` ids resolve once the migration has filled them; otherwise the new platform's ids |
+| **`lecharge`** (bundled MCP server, new platform, `mcp.lecharge.co`) | Everything since the stations cutover | The new platform's own ids |
+| **LeCharge Ops** (legacy delphi-ops, a claude.ai organization connector, not bundled) | Sessions from before the cutover: apollo, matrix, nexo, delphi, iris | `CS-` numbers from apollo |
 
 - A session from before the cutover is only in **LeCharge Ops**. One from after it is only in
-  **LeCharge Platform**. On cutover day, check both.
-- The new connector has more tools (sites, payments, credits, drivers, terminals, alerts,
-  shadow reports). Its write tools (`stop_session`, `send_charger_command`) change real
-  chargers. Never use them while investigating. This skill is read only.
-- If only one connector is installed and the period belongs to the other, say so instead of
-  answering from the wrong one.
+  **`lecharge`**. On cutover day, check both.
+- **Legacy `CS-` id lookups are off on the new platform** (no old sessions there). If someone
+  gives you a `CS-` id, look it up in the legacy LeCharge Ops connector.
+- If the LeCharge Ops connector is not installed and the period belongs to it, say so instead
+  of answering from the wrong source.
+- Staging (`mcp.staging.lecharge.co`) holds simulators and test data only and is not bundled.
+  A developer can add it by hand if needed. Never treat staging data as a customer incident.
 
-The rest of this page describes the legacy services, so it applies to **LeCharge Ops**. On
-**LeCharge Platform**, call `list_services` for its services and log filters.
+## Tools on the `lecharge` server
+
+Read tools:
+
+- `list_services`: services and their log filters. Call it first on a new question.
+- `get_session`, `find_sessions`, `get_session_timeline`: the session and its story across services.
+- `search_logs`: Cloud Logging search across services.
+- `get_session_frames`: raw OCPP frames (ADMIN only).
+- `find_payments`, `get_payment`, `driver_payments`, `payment_review_queue`, `get_credit`, `get_driver`: money and drivers.
+- `find_chargers`, `get_charger`, `find_sites`, `get_site`, `get_terminal`, `terminal_events`: hardware.
+- `list_alerts`, `get_notes`: alerts and notes.
+
+Write tools exist only for roles allowed to write: `add_note`, `claim_alert`, `resolve_alert`.
+Charger commands are off in prod. Use a write tool only when the person explicitly asks.
+Tool availability can differ by role and release, so go by the tools you actually have.
 
 ## How to work
 
-1. **Pin down the case.** Use `get_session` with a CS number. If you only have a charger or
+1. **Pin down the case.** Use `get_session` with the session id (a legacy `CS-` number goes to the LeCharge Ops connector). If you only have a charger or
    the last digits of a phone, use `find_sessions`. Ask only if you cannot find it.
 2. **Read the story.** Use `get_session_timeline`. It follows the session and transaction ids
    through all services, oldest first.
 3. **Widen.** Use `search_logs`. Some lines name only the charger, so search the charger id
    around the key times. Use `service` to focus, or leave it empty to search everything. The
    `filter` argument takes any Cloud Logging filter, such as `severity>=ERROR`.
-4. **Check the live state** with `get_charger` if the question is about right now.
+4. **Check the live state** with `get_charger` (or `get_terminal`, `get_site`) if the question is about right now.
 5. **Answer plainly:** what happened, with times in Bogota and UTC, why, what you could not
    determine, and what to do next.
 
 Times in the tools are UTC. Colombia is UTC-5.
 
-## How a session flows
+The sections below describe the legacy services, which apply to **LeCharge Ops**. On the
+`lecharge` server, call `list_services` for its services and log filters; the ideas about
+evidence still apply. In particular, check the charger's raw frames with `get_session_frames`
+(ADMIN) before saying it never sent something.
+
+## How a session flows (legacy)
 
 A driver pays at a terminal or by QR, through **apollo**. Once paid, apollo asks **matrix** to
 start. Matrix sends the command over MQTT (**emqx**) to **nexo**, which talks OCPP to the

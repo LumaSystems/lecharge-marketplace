@@ -2,13 +2,14 @@
   "name": "lecharge-core",
   "displayName": "LeCharge Core",
   "version": "0.6.0",
-  "description": "Orientation, brand rules, work tracking in Plane, and CRM client management in Twenty for all LeCharge skills. Install this first.",
+  "description": "Orientation, brand rules, platform investigation through the LeCharge MCP, work tracking in Plane, and CRM client management in Twenty for all LeCharge skills. Install this first.",
   "author": {
     "name": "LumaSystems"
   },
   "homepage": "https://lecharge.co",
   "keywords": [
     "lecharge",
+    "mcp",
     "orientation",
     "brand",
     "plane",

@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "lecharge": {
+      "type": "http",
+      "url": "https://mcp.lecharge.co/mcp"
+    },
     "composio": {
       "type": "http",
       "url": "https://connect.composio.dev/mcp?w=lecharge",
