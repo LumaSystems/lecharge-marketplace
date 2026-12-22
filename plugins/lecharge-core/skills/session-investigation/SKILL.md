@@ -88,7 +88,7 @@ Call `list_services` for the current list and exact log filters.
 
 | Service | What it does | Look here for |
 |---|---|---|
-| apollo | Terminals, sessions, card (ePayco) and Bre-B (Wava) payments, credits, WhatsApp, Alegra invoices | Payment results, refunds, messages, invoice refusals |
+| apollo | Terminals, sessions, card (Ecopay) and Bre-B (Wava) payments, credits, WhatsApp, Alegra invoices | Payment results, refunds, messages, invoice refusals |
 | matrix | Session state machine, budget limits, start and stop commands | Why a session changed state or was stopped |
 | nexo | OCPP server. Logs every raw frame with each charger | What the charger actually said, and when |
 | emqx | MQTT broker between nexo and matrix | Connection problems between them |
@@ -105,7 +105,7 @@ Keep "the system reported this" apart from "we heard nothing". They need differe
 
 - **`Payment timeout - no response from terminal` is our own text.** It means we never got an
   answer, so the result is unknown and **the driver may have been charged**. Say to check the
-  ePayco portal with the transaction id.
+  Ecopay portal with the transaction id.
 - **`Tiempo de lectura agotado` comes from the terminal.** The card was not read in time. It is
   not a bank decline.
 - **Status `FINISHING` means charging stopped and the car is still plugged in.** The bill and

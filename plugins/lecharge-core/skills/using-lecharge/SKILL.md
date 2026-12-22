@@ -1,6 +1,6 @@
 ---
 name: using-lecharge
-description: Use at the start of ANY LeCharge work (proposals, landing-page edits, blogs, any on-brand content). Establishes the brand rules and routes to the right LeCharge skill.
+description: Use at the start of ANY LeCharge work: proposals, landing-page edits, blogs, on-brand content; investigating why a charging session, payment, charger, invoice or message failed; CRM, lead or client work in Twenty; tracking work in Plane. Establishes the brand rules and routes to the right LeCharge skill.
 ---
 
 # Using LeCharge
