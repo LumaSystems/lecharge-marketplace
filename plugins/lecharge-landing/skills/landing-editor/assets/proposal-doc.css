@@ -51,11 +51,10 @@ table.tbl { break-inside: auto; }
   position: relative; overflow: hidden; color: #fff;
   background: linear-gradient(150deg, var(--cover-1), var(--cover-2));
   border-radius: var(--radius); padding: 44px 44px 48px;
-  box-shadow: 0 24px 60px -28px rgba(0,0,0,.55);
 }
 .cover-card .glow {
   position: absolute; top: -30%; right: -10%; width: 460px; height: 460px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(0,161,92,.30), transparent 70%); filter: blur(8px);
+  background: radial-gradient(closest-side, rgba(0,161,92,.30), transparent 70%);
 }
 .cover-card .doc-logo { height: 34px; margin-bottom: 30px; position: relative; }
 .cover-card .eyebrow {
@@ -171,7 +170,6 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 
 /* ---------- .shot: a web capture in a browser frame ---------- */
 .shot {
   border: 1px solid var(--hair); border-radius: 11px; overflow: hidden; background: #fff;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px rgba(0,0,0,.07);
   break-inside: avoid;
 }
 .shot .chrome { display: flex; align-items: center; gap: 5px; padding: 6px 10px; background: #f7f7f8; border-bottom: 1px solid var(--hair); }
@@ -180,7 +178,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 
 .shot img { display: block; width: 100%; height: auto; }
 
 /* ---------- .phone: a terminal capture in a device frame ---------- */
-.phone { border: 1px solid var(--hair); border-radius: 14px; padding: 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px rgba(0,0,0,.08); break-inside: avoid; }
+.phone { border: 1px solid var(--hair); border-radius: 14px; padding: 4px; background: #fff; break-inside: avoid; }
 .phone img { display: block; width: 100%; height: auto; border-radius: 11px; }
 
 /* row of terminal screens, each with its own caption */
@@ -201,3 +199,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 
 /* The page footer (proposal title + Confidencial + page number) is rendered by
    Chrome as a native PDF footer in the page margin, so it can never overlap
    content. See render-pdf.mjs. Do not add a fixed HTML footer here. */
+
+/* ---------- commercial blocks (v0.4.0) ---------- */
+.tbl td.neg { color: var(--accent-deep); font-weight: 700; }
+.vig { display: inline-block; border: 1px solid var(--hair); border-radius: 999px; padding: 4px 14px; font-size: 9.4pt; color: var(--ink-2); }
+.vig b { color: var(--ink); }
+.bank { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; margin: 8px 0; break-inside: avoid; }
+.bank .cell { padding: 8px 12px; border-right: 1px solid var(--hair); }
+.bank .cell:last-child { border-right: 0; }
+.bank .lbl { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; color: var(--faint); }
+.bank .val { font-weight: 600; color: var(--ink); margin-top: 2px; font-size: 9.6pt; }
+.note { font-size: 8.6pt; color: var(--ink-3); margin-top: 6px; }

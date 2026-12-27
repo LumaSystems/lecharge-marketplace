@@ -8,12 +8,15 @@
    canvas is 1.6x an A4, so the body sits at 15.5pt and card copy
    never drops below 12.6pt. If a slide does not fit, split it,
    do not shrink the type. See the copy budget in the skill.
+
+   PRINT RULE: no box-shadow and no filter: blur anywhere. Chrome
+   rasterizes them into the PDF and Preview / WhatsApp show them as
+   gray boxes. A 1px hairline border does the same job.
    ============================================================ */
 :root {
   --faint:     #a1a1a6;
   --hair-soft: rgba(0,0,0,.055);
   --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
-  --shadow-shot: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px rgba(0,0,0,.075);
 }
 
 @page { size: 338.67mm 190.5mm; margin: 0; }   /* 13.333in x 7.5in, 16:9 */
@@ -58,7 +61,7 @@ p { color: var(--ink-2); }
 
 /* ---------- cover slide ---------- */
 .slide.cover { justify-content: center; padding: 0 28mm; }
-.cover .glow { position: absolute; top: -8%; left: 50%; transform: translateX(-50%); width: 1000px; max-width: 120%; height: 640px; filter: blur(16px); z-index: 0; pointer-events: none; background: radial-gradient(closest-side, var(--accent-tint), transparent 70%); }
+.cover .glow { position: absolute; top: -8%; left: 50%; transform: translateX(-50%); width: 1000px; max-width: 120%; height: 640px; z-index: 0; pointer-events: none; background: radial-gradient(closest-side, var(--accent-tint), transparent 70%); }
 .cover-inner { position: relative; z-index: 1; }
 .cover .lock { display: flex; align-items: center; gap: 12px; margin-bottom: 11mm; }
 .cover .lock img { height: 34px; width: auto; }
@@ -153,7 +156,7 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
   --sh: 100mm;
   width: fit-content; margin: 0 auto;
   border: 1px solid var(--hair); border-radius: 13px; overflow: hidden;
-  background: #fff; box-shadow: var(--shadow-shot);
+  background: #fff;
 }
 .shot .chrome { display: flex; align-items: center; gap: 6px; padding: 8px 13px; background: #f7f7f8; border-bottom: 1px solid var(--hair); }
 .shot .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #dcdce0; display: block; }
@@ -176,7 +179,7 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
   --ph: 100mm; --bez: 7px;
   width: fit-content;
   border: var(--bez) solid #111114; border-radius: calc(var(--bez) * 3.6);
-  background: #111114; box-shadow: 0 2px 5px rgba(0,0,0,.07), 0 18px 44px rgba(0,0,0,.13);
+  background: #111114;
 }
 .phone img { display: block; height: var(--ph); width: auto; border-radius: calc(var(--bez) * 2.4); }
 .phone.sm { --ph: 90mm; --bez: 6px; }
@@ -284,3 +287,194 @@ table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
 
 /* five step columns instead of four */
 .flow.f5 { grid-template-columns: repeat(5,1fr); }
+
+/* ============================================================
+   COMPONENTS LIFTED FROM THE REAL CLIENT DECKS (v0.4.0)
+   Everything below was invented per script in late 2026 and is
+   now part of the chassis. Same print rule: no shadow, no blur.
+   ============================================================ */
+.s-foot .r { display: flex; align-items: center; gap: 10px; }
+.shot, .phone, .chart-card, .client-logo, .scard { box-shadow: none; }
+
+/* ---------- .client-logo: the client's mark next to ours ----------
+   Cover lock and footer. --cl-h is the cover height; the footer is half.
+   .tile puts the mark on a dark chip (white-only logos, avatars).
+   Wide dark wordmarks use no tile and a smaller --cl-h (32px).        */
+.client-logo { --cl-h: 40px; display: block; height: var(--cl-h); width: auto; }
+.client-logo.tile { background: var(--tile, #0b0b0b); border-radius: 11px; padding: calc(var(--cl-h) * .22) calc(var(--cl-h) * .3); box-sizing: border-box; border: none; }
+.client-logo.sq { width: var(--cl-h); object-fit: cover; border-radius: 11px; padding: 0; }
+.s-foot .r .client-logo { height: calc(var(--cl-h) * .5); }
+.s-foot .r .client-logo.tile { border-radius: 6px; padding: calc(var(--cl-h) * .115) calc(var(--cl-h) * .155); }
+.s-foot .r .client-logo.sq { width: calc(var(--cl-h) * .5); border-radius: 6px; padding: 0; }
+
+/* ---------- flows of 3 and 4 steps ---------- */
+.flow.f3 { grid-template-columns: repeat(3,1fr); }
+.flow.f3 .fstep { padding: 0 8mm; }
+.flow.f3 .fstep h4 { font-size: 17pt; }
+.flow.f3 .fstep p { font-size: 13.2pt; }
+.flow.f4 .fstep h4 { font-size: 15pt; }
+.flow.f4 .fstep p { font-size: 12.2pt; }
+
+/* ---------- .split.cap: short rail + one tall capture ----------
+   The capture rules by height so it never touches the footer. */
+.split.cap { grid-template-columns: .78fr 1.22fr; gap: 10mm; }
+.split.cap .shot { --sh: 92mm; margin: 0; justify-self: end; }
+.split.cap.tall .shot { --sh: 100mm; }
+.split.cap .rail h4, .split.leti .rail h4 { font-size: 16pt; line-height: 1.3; }
+.split.cap .rail .checks .li { font-size: 12.4pt; margin-top: 3.4mm; }
+.split.leti { grid-template-columns: 1.15fr auto; gap: 14mm; }
+.split.leti .phone { --ph: 104mm; }
+
+/* ---------- check list rows (rails, cards) ---------- */
+.checks .li .ck { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-tint); display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.checks .li .ck svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.scard .checks { margin-top: 4.5mm; gap: 3.2mm; }
+.scard .checks .li { font-size: 12.6pt; }
+
+/* ---------- .keys: three short claims under a wide capture ---------- */
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 5mm; }
+.keys .k { display: flex; gap: 3.5mm; align-items: flex-start; }
+.keys .k > div { font-size: 11.2pt; line-height: 1.38; }
+.keys .k .ck { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; background: var(--accent-tint); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.keys .k .ck svg { width: 13px; height: 13px; fill: none; stroke: var(--accent-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.keys .k b { display: block; font-size: 12.2pt; color: var(--ink); }
+.keys .k span { font-size: 11.2pt; color: var(--ink-3); line-height: 1.38; }
+
+/* ---------- two wide captures side by side (fleet table + detail) ---------- */
+.flota2 { display: flex; gap: 8mm; justify-content: center; align-items: flex-start; }
+.flota2 .shot { --sh: 72mm; margin: 0; }
+.flota2 + .keys { margin-top: 4.5mm; }
+.fleet .shot.fill { width: 196mm; margin: 0 auto; flex: 0 0 auto; }
+
+/* ---------- .chart-card: a chart or capture inside a bordered card ---------- */
+.chart-card { border: 1px solid var(--hair); border-radius: 13px; background: #fff; padding: 5mm 5.5mm 4mm; display: flex; flex-direction: column; }
+.chart-card img { display: block; width: 100%; height: auto; }
+.shots2 .chart-card img { border-radius: 8px; border: 1px solid var(--hair); }
+.shots2.cc { grid-template-columns: 1.08fr .92fr; }
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 4mm; margin-bottom: 3mm; }
+.chart-head .n { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 8.5pt; font-weight: 600; color: var(--accent-deep); }
+.chart-head h4 { font-size: 12.5pt; margin-top: 1.5mm; }
+.chip-ok { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2mm; border-radius: 999px; background: var(--accent-tint); color: var(--accent-deep); font-size: 9.5pt; font-weight: 600; padding: 1.6mm 3.5mm; white-space: nowrap; }
+.chip-ok svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.stat-callout { display: flex; align-items: center; gap: 6mm; padding: 3.5mm 6mm; }
+.stat-callout .big { font-size: 26pt; font-weight: 800; letter-spacing: -.03em; color: var(--accent); white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-callout .big small { font-size: 12pt; font-weight: 600; color: var(--accent-deep); letter-spacing: 0; margin-left: 1.5mm; }
+.stat-callout p { margin: 0; font-size: 12.4pt; }
+
+/* ---------- results hero slide: big figures + a real chat quote ---------- */
+.res { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; align-items: center; }
+.hero { display: flex; flex-direction: column; gap: 6mm; }
+.hero .stat + .stat { border-top: 1px solid var(--hair); padding-top: 6mm; }
+.hero .num { font-size: 60pt; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hero .what { font-size: 15pt; font-weight: 700; margin-top: 2.5mm; max-width: 36ch; line-height: 1.25; }
+.hero .how { font-size: 11pt; color: var(--ink-3); margin-top: 1.5mm; max-width: 50ch; line-height: 1.38; }
+.quote-card { border: 1px solid var(--hair); border-radius: 13px; background: #fff; padding: 6mm 6.5mm 5mm; }
+.quote-card .n { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 8.5pt; font-weight: 600; color: var(--accent-deep); margin-bottom: 4.5mm; }
+.qchat { display: flex; flex-direction: column; gap: 3mm; }
+.qchat .m { max-width: 86%; padding: 3.2mm 4.2mm; border-radius: 12px; font-size: 12.4pt; line-height: 1.38; color: var(--ink); background: var(--bg-alt); border: 1px solid var(--hair); }
+.qchat .m.us { align-self: flex-end; background: var(--accent-tint); border-color: #cfeadd; border-bottom-right-radius: 4px; }
+.qchat .m.them { align-self: flex-start; border-bottom-left-radius: 4px; font-weight: 600; }
+.qchat .m .tm { display: block; font-size: 8.6pt; color: var(--ink-3); margin-top: 1.4mm; font-weight: 400; }
+.quote-card .src { font-size: 10.5pt; color: var(--ink-3); margin-top: 4.5mm; }
+
+/* ---------- wallet (lealtad) slide: rail + Apple and Google cards ---------- */
+.lealtad { display: grid; grid-template-columns: 1fr auto; gap: 14mm; align-items: center; }
+.lealtad .rail h4 { font-size: 17pt; margin-bottom: 2mm; }
+.lealtad .cards { display: flex; gap: 8mm; align-items: flex-start; }
+.lealtad .wcard img { display: block; height: 86mm; width: auto; border-radius: 9px; }
+.lealtad .wcard .cap, .totem .ph .cap { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 8.5pt; font-weight: 600; color: var(--ink-3); text-align: center; margin-top: 3mm; }
+
+/* ---------- totem photo slide: rail + two photos ---------- */
+.totem { display: grid; grid-template-columns: 1fr auto auto; gap: 9mm; align-items: center; }
+.totem .rail p { font-size: 13.2pt; color: var(--ink-3); line-height: 1.5; }
+.totem .checks { margin-top: 5mm; }
+.totem .ph img { display: block; height: 96mm; width: auto; border-radius: 10px; border: 1px solid var(--hair); }
+
+/* ---------- Leti conversation drawn in HTML inside a .phone ---------- */
+.phone .screen { width: 54mm; height: var(--ph); border-radius: calc(var(--bez) * 2.4); background: var(--bg-alt); overflow: hidden; display: flex; flex-direction: column; font-size: 8pt; line-height: 1.3; }
+.wa-head { background: var(--ink); color: #fff; padding: 4.5mm 3.5mm 2.6mm; display: flex; align-items: center; gap: 2.5mm; }
+.wa-head .av { width: 8mm; height: 8mm; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10pt; color: #fff; flex: 0 0 auto; }
+.wa-head .nm { font-weight: 600; font-size: 9.4pt; }
+.wa-head .st { font-size: 7.6pt; color: rgba(255,255,255,.72); }
+.wa-body { padding: 2.6mm 2.6mm; display: flex; flex-direction: column; gap: 1.8mm; flex: 1; }
+.wa-day { align-self: center; font-size: 7.2pt; color: var(--ink-3); background: #fff; border: 1px solid var(--hair); border-radius: 999px; padding: .6mm 2.4mm; margin-bottom: 1mm; }
+.msg { max-width: 84%; padding: 2mm 2.6mm; border-radius: 9px; background: #fff; border: 1px solid var(--hair); color: var(--ink); }
+.msg.me { align-self: flex-end; background: var(--accent-tint); border-color: #cfeadd; border-bottom-right-radius: 3px; }
+.msg.bot { align-self: flex-start; border-bottom-left-radius: 3px; }
+.msg .tm { display: block; text-align: right; font-size: 6.8pt; color: var(--ink-3); margin-top: .8mm; }
+.wa-foot { padding: 2mm 2.6mm 3.5mm; display: flex; gap: 2mm; align-items: center; }
+.wa-foot .in { flex: 1; border: 1px solid var(--hair); border-radius: 999px; background: #fff; padding: 1.8mm 3mm; color: var(--ink-3); font-size: 8pt; }
+.wa-foot .send { width: 7mm; height: 7mm; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+
+/* ---------- diagram slide: inline SVG, themed by classes ----------
+   Boxes, one dark node, tint nodes, solid and dashed lines, chips.   */
+.diag svg { width: 100%; height: auto; display: block; }
+.diag text { font-family: var(--font); letter-spacing: -.01em; }
+.diag .box { fill: #fff; stroke: var(--dim); stroke-width: 1.6; }
+.diag .box.dark { fill: var(--bg-dark); stroke: var(--bg-dark); }
+.diag .box.tint { fill: var(--accent-tint); stroke: #a9ddc6; }
+.diag .t { font-size: 19px; font-weight: 700; fill: var(--ink); }
+.diag .s { font-size: 13.5px; fill: var(--ink-3); }
+.diag .dark .t { fill: #fff; } .diag .dark .s { fill: rgba(255,255,255,.72); }
+.diag .lbl { font-size: 12px; font-family: var(--font-mono); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--accent-deep); }
+.diag .ln { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+.diag .ln.dash { stroke: var(--ink-3); stroke-dasharray: 6 6; }
+.diag .ico { fill: none; stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diag .dark .ico { stroke: var(--accent-2); }
+.diag .chip { font-size: 12px; font-weight: 700; fill: var(--accent-deep); }
+.diag .chipbg { fill: var(--accent-tint); }
+.diag .chip.mute { fill: var(--ink-2); } .diag .chipbg.mute { fill: var(--bg-alt); }
+.diag .leg { font-size: 12.5px; fill: var(--ink-3); }
+
+/* ---------- closing slide: one big line + dark contact bar ---------- */
+.cierre .big { font-weight: 800; font-size: 42pt; letter-spacing: -.03em; line-height: 1.1; max-width: 22ch; }
+.cierre .big .g { color: var(--accent); }
+.cierre .sub { font-size: 16.5pt; color: var(--ink-2); margin-top: 7mm; max-width: 54ch; line-height: 1.45; }
+
+/* ---------- stats of four with a smaller figure ---------- */
+.sstats.p4 .num { font-size: 34pt; }
+.sstats.p4 .cap { font-size: 12.2pt; }
+
+/* ============================================================
+   COMMERCIAL BLOCKS (v0.4.0): commission, host split, who invests,
+   fixed-fee study, validity line, bank data.
+   ============================================================ */
+.stbl tr.key td { background: var(--accent-tint); font-weight: 700; color: var(--ink); }
+.stbl td.note, .stbl .note { font-size: 11pt; color: var(--ink-3); font-weight: 400; }
+.stbl td.neg { color: var(--accent-deep); font-weight: 700; }
+
+/* who invests: two columns, LeCharge invests vs the host invests */
+.stbl.invest th, .stbl.invest td { width: 33%; }
+.stbl.invest td:first-child { font-weight: 600; color: var(--ink); }
+.stbl.invest td.yes { color: var(--accent-deep); font-weight: 700; }
+
+/* host split of one kWh: bar of three parts and three explained parts */
+.kwh .bar { display: flex; gap: 2px; height: 16mm; border-radius: 11px; overflow: hidden; margin-top: 2mm; }
+.kwh .bar div { display: flex; align-items: center; justify-content: center; }
+.kwh .bar svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kwh .bar .s1 { background: #067a47; } .kwh .bar .s2 { background: #00a15c; } .kwh .bar .s3 { background: #9fe0bd; }
+.kwh .bar .s3 svg { stroke: #0b3d26; }
+.kwh .pct { display: flex; gap: 2px; }
+.kwh .pct div { font-family: var(--font-mono); font-weight: 600; font-size: 11pt; color: var(--accent-deep); text-align: center; letter-spacing: .04em; }
+.kwh .parts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 6mm; }
+.kwh .part { border: 1px solid var(--hair); border-radius: 13px; padding: 5mm 6mm; background: #fff; }
+.kwh .part .t { display: flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 13.5pt; }
+.kwh .part .t i { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 10.5pt; font-weight: 600; font-style: normal; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.kwh .part p { font-size: 11.6pt; color: var(--ink-3); margin-top: 2.5mm; line-height: 1.4; }
+.kwh .part .v { display: inline-block; margin-top: 3.5mm; border-radius: 999px; background: var(--accent-tint); color: var(--accent-deep); font-weight: 700; font-size: 13pt; padding: 2mm 4.5mm; }
+.kwh .part .u { font-size: 10pt; color: var(--ink-3); margin-top: 1.5mm; }
+.kwh .total { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 5mm; }
+.kwh .total .n { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 8.5pt; font-weight: 600; color: var(--ink-3); }
+.kwh .total .big { font-weight: 800; font-size: 22pt; letter-spacing: -.02em; color: var(--accent-deep); }
+.kwh .total .big small { font-size: 11pt; font-weight: 600; color: var(--ink-3); margin-left: 2mm; letter-spacing: 0; }
+.vias .scard.big h4 { font-size: 19pt; }
+.vias .scard.big .checks .li { font-size: 12.6pt; }
+
+/* validity of the offer and bank data */
+.vig { display: inline-flex; align-items: center; gap: 3mm; border: 1px solid var(--hair); border-radius: 999px; padding: 2mm 5mm; font-size: 11.5pt; color: var(--ink-2); }
+.vig b { color: var(--ink); }
+.bank { display: grid; grid-template-columns: repeat(4, auto); gap: 0; border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; width: fit-content; }
+.bank .cell { padding: 10px 20px 11px; border-right: 1px solid var(--hair); }
+.bank .cell:last-child { border-right: 0; }
+.bank .lbl { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .13em; font-size: 8pt; color: var(--faint); }
+.bank .val { font-weight: 600; color: var(--ink); margin-top: 3px; font-size: 12pt; }
