@@ -1,15 +1,15 @@
 # LeCharge proposal block catalog
 
-A LeCharge proposal ships in one of two formats. Ask the user which one they want, then
-build with that chassis and the matching block set below. All copy is Spanish. Never use
+Start from a base (`builders/`, see the proposal-generator skill). Use this catalog only to add
+or change a slide or block. A deck is the default format. All copy is Spanish, with accents, addressing the reader as "tú". Never use
 an em dash.
 
 - **Documento vertical (A4)**: a print document, chassis `proposal-doc.css`. Best for a
   full written proposal the client reads or prints. Worked example:
-  `example/documento-grupo-andes.html`.
-- **Presentacion horizontal (16:9)**: a slide deck, chassis `proposal-deck.css`. Best for
+  `example/documento-estudio-ejemplo.html`.
+- **Presentación horizontal (16:9)**: a slide deck, chassis `proposal-deck.css`. Best for
   pitching live or sending a short visual deck. Worked example:
-  `example/presentacion-grupo-andes.html`.
+  `example/presentacion-cliente-ejemplo.html`.
 
 Both link `tokens.css` first, then their chassis. Assets (`tokens.css`, the chassis,
 `brand/logo.svg`, `brand/logo-white.svg`, `producto/`) are siblings of the generated HTML
@@ -24,6 +24,41 @@ Pagination is protected by the chassis: in the document, every block has `break-
 avoid` so nothing is cut across a page; in the deck, each `.slide` is a fixed page. After
 rendering the PDF, still review the pages (see the skill) and move a block to the next
 page or slide if a page is overfull.
+
+---
+
+## Components from the real client decks (in the chassis)
+
+The builders in `builders/lc.py` emit these. Add them by hand only for a custom slide.
+
+| Class | What it is |
+|---|---|
+| `.client-logo` (`.tile`, `.sq`) | Client mark in the cover lock and footer. `--cl-h` is the cover height. `.tile` for white-only logos, `.sq` for square avatars |
+| `.flow.f3`, `.flow.f4` | Numbered flow of three or four steps |
+| `.split.cap` (`.tall`) | Short rail plus one tall capture that never touches the footer |
+| `.checks` | Check list inside a rail or a `.scard` |
+| `.keys` | Three short claims under a wide capture |
+| `.flota2`, `.shots2.cc` | Two captures or two chart cards side by side |
+| `.chart-card`, `.chart-head`, `.chip-ok`, `.stat-callout` | A chart or capture inside a bordered card, with a big figure under it |
+| `.res`, `.hero`, `.quote-card`, `.qchat` | Results slide: big measured figures and a real chat quote |
+| `.lealtad`, `.wcard` | Wallet card slide (Apple and Google) |
+| `.totem`, `.ph` | Totem photo slide |
+| `.split.leti`, `.phone .screen`, `.msg` | WhatsApp conversation drawn in HTML inside a phone |
+| `.diag` | Diagram slide: inline SVG themed by classes (`.box`, `.t`, `.s`, `.ln`, `.chipbg`) |
+| `.cierre` | Closing slide: one big line and the dark contact bar |
+
+## Commercial blocks (in the chassis)
+
+| Class | What it is |
+|---|---|
+| `.stbl` commission row | `x % + $y COP por kWh`, or "Lo acordamos juntos" when open. Never invent a rate |
+| `.kwh` | Split of one kWh: energy, LeCharge, charger owner |
+| `.stbl.invest`, `.vias` | Host invests or LeCharge invests |
+| `.tbl td.neg`, `.tbl tr.total` | Fixed-fee study table with discount |
+| `.vig` | Validity line ("Vigencia 30 días") |
+| `.bank` | Bank data block. Values come from the parameters, never from the repo |
+
+Print rule for both chassis: no `box-shadow` and no `filter: blur`.
 
 ---
 
@@ -59,7 +94,7 @@ here because the card is dark.
   <div class="cover-card">
     <div class="glow"></div>
     <img class="doc-logo" src="assets/brand/logo-white.svg" alt="LeCharge">
-    <div class="eyebrow">Propuesta de solucion</div>
+    <div class="eyebrow">Propuesta de solución</div>
     <h1>{{titulo}} <span class="g">{{cliente}}</span></h1>
     <p class="lede">{{resumen_corto}}</p>
   </div>
@@ -91,14 +126,14 @@ Kicker + headline + lead, a green stat row, optional two-column prose and a call
 ## solucion
 Numbered section header, lead, three cards, and a checklist.
 ```html
-<div class="sec"><span class="badge">1</span><span class="kicker">La solucion</span></div>
+<div class="sec"><span class="badge">1</span><span class="kicker">La solución</span></div>
 <h2 class="h">{{titulo_solucion}}</h2>
 <hr class="rule">
 <p class="lead">{{descripcion_solucion}}</p>
 <div class="cards c3">
   <div class="card"><div class="n">Hardware</div><h4>{{hw_titulo}}</h4><p>{{hw_desc}}</p></div>
   <div class="card"><div class="n">Software</div><h4>{{sw_titulo}}</h4><p>{{sw_desc}}</p></div>
-  <div class="card"><div class="n">Operacion</div><h4>{{op_titulo}}</h4><p>{{op_desc}}</p></div>
+  <div class="card"><div class="n">Operación</div><h4>{{op_titulo}}</h4><p>{{op_desc}}</p></div>
 </div>
 <div class="list mt">
   <div class="li"><span class="mk"></span><div>{{punto_1}}</div></div>
@@ -110,10 +145,10 @@ Numbered section header, lead, three cards, and a checklist.
 Return projection as a table with a highlighted total row.
 ```html
 <div class="sec"><span class="badge">2</span><span class="kicker">Retorno</span></div>
-<h2 class="h">Proyeccion de retorno</h2>
+<h2 class="h">Proyección de retorno</h2>
 <hr class="rule">
 <table class="tbl">
-  <thead><tr><th>Concepto</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th></tr></thead>
+  <thead><tr><th>Concepto</th><th class="num">Año 1</th><th class="num">Año 2</th><th class="num">Año 3</th></tr></thead>
   <tbody>
     <tr><td class="svc">{{fila_1}}</td><td class="num">{{a1_1}}</td><td class="num">{{a2_1}}</td><td class="num">{{a3_1}}</td></tr>
     <tr class="total"><td class="svc">{{fila_total}}</td><td class="num">{{a1_t}}</td><td class="num">{{a2_t}}</td><td class="num">{{a3_t}}</td></tr>
@@ -124,15 +159,15 @@ Return projection as a table with a highlighted total row.
 ## precios
 Pricing as a table.
 ```html
-<div class="sec"><span class="badge">3</span><span class="kicker">Inversion</span></div>
-<h2 class="h">Propuesta economica</h2>
+<div class="sec"><span class="badge">3</span><span class="kicker">Inversión</span></div>
+<h2 class="h">Propuesta económica</h2>
 <hr class="rule">
 <table class="tbl">
   <thead><tr><th>Componente</th><th>Detalle</th><th class="num">Valor</th></tr></thead>
   <tbody>
     <tr><td class="svc">Equipamiento</td><td>{{detalle_equipo}}</td><td class="num">{{precio_equipo}}</td></tr>
-    <tr><td class="svc">Instalacion</td><td>{{detalle_instalacion}}</td><td class="num">{{precio_instalacion}}</td></tr>
-    <tr class="total"><td class="svc">Inversion inicial</td><td></td><td class="num">{{precio_total}}</td></tr>
+    <tr><td class="svc">Instalación</td><td>{{detalle_instalacion}}</td><td class="num">{{precio_instalacion}}</td></tr>
+    <tr class="total"><td class="svc">Inversión inicial</td><td></td><td class="num">{{precio_total}}</td></tr>
   </tbody>
 </table>
 ```
@@ -173,7 +208,7 @@ Positioning quote as a callout.
 Terms as a checklist.
 ```html
 <div class="sec"><span class="kicker">Condiciones</span></div>
-<h2 class="h">Terminos de la propuesta</h2>
+<h2 class="h">Términos de la propuesta</h2>
 <hr class="rule">
 <div class="list">
   <div class="li"><span class="mk"></span><div>{{condicion_1}}</div></div>
@@ -184,8 +219,8 @@ Terms as a checklist.
 ## contacto
 Closing steps and a contact block.
 ```html
-<div class="sec"><span class="kicker">Proximos pasos</span></div>
-<h2 class="h">Como arrancamos</h2>
+<div class="sec"><span class="kicker">Próximos pasos</span></div>
+<h2 class="h">Cómo arrancamos</h2>
 <hr class="rule">
 <div class="steps">
   <div class="step"><span class="ix">1</span><p><b>{{paso_1_titulo}}.</b> {{paso_1_desc}}</p></div>
@@ -194,7 +229,7 @@ Closing steps and a contact block.
 <div class="endblock">
   <div class="c"><div class="lbl">Contacto</div><b>{{contacto_nombre}}</b><p>{{contacto_cargo}}</p></div>
   <div class="c"><div class="lbl">Correo</div><b>{{contacto_email}}</b></div>
-  <div class="c"><div class="lbl">Telefono</div><b>{{contacto_tel}}</b></div>
+  <div class="c"><div class="lbl">Teléfono</div><b>{{contacto_tel}}</b></div>
 </div>
 ```
 
@@ -209,20 +244,20 @@ together across a page break. Use `.figure.half` when the shot sits beside prose
 <div class="figure">
   <div class="shot">
     <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
-    <img src="assets/producto/admin/01-panel-de-control.jpg" alt="Panel de control LeCharge">
+    <img src="assets/producto/admin/01-resumen.webp" alt="Panel de administración LeCharge">
   </div>
-  <p class="figcap"><b>Panel de control.</b> {{pie_de_foto}}</p>
+  <p class="figcap"><b>Panel.</b> {{pie_de_foto}}</p>
 </div>
 ```
 Two panel captures side by side (each still gets its own caption):
 ```html
 <div class="shots2">
   <div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-sesiones.webp" alt="Sesiones en vivo"></div>
     <p class="figcap">{{pie_1}}</p>
   </div>
   <div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/03-sesiones-e-ingresos.jpg" alt="Sesiones e ingresos"></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-sesiones.webp" alt="Sesiones de carga"></div>
     <p class="figcap">{{pie_2}}</p>
   </div>
 </div>
@@ -237,15 +272,15 @@ full one, matching the count of `.step` children.
 <hr class="rule">
 <div class="phones g3">
   <div class="step">
-    <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+    <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.webp" alt="Selección de cargador"></div>
     <p class="cap"><b>1. Elige</b>{{paso_1}}</p>
   </div>
   <div class="step">
-    <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.png" alt="Metodo de pago"></div>
+    <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.webp" alt="Método de pago"></div>
     <p class="cap"><b>2. Paga</b>{{paso_2}}</p>
   </div>
   <div class="step">
-    <div class="phone"><img src="assets/producto/terminal/07-confirmacion.png" alt="Carga iniciada"></div>
+    <div class="phone"><img src="assets/producto/terminal/07-confirmacion.webp" alt="Carga iniciada"></div>
     <p class="cap"><b>3. Carga</b>{{paso_3}}</p>
   </div>
 </div>
@@ -264,7 +299,7 @@ does NOT use `<meta name="lc-footer">`.
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Presentacion LeCharge, {{cliente}}</title>
+  <title>Presentación LeCharge, {{cliente}}</title>
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/proposal-deck.css">
 </head>
@@ -291,7 +326,7 @@ Reusable slide footer (put on every slide except the cover):
   <div class="glow"></div>
   <div class="cover-inner">
     <div class="lock"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="div"></span><span class="kind">Propuesta comercial</span></div>
-    <div class="eyebrow">Propuesta de solucion</div>
+    <div class="eyebrow">Propuesta de solución</div>
     <h1>{{titulo}} <span class="g">{{cliente}}</span></h1>
     <p class="sub">{{resumen_corto}}</p>
     <div class="meta">
@@ -329,12 +364,12 @@ Header plus a big stat row.
 Header plus a three card grid (mark the standout card with `key`).
 ```html
 <section class="slide">
-  <div class="s-head"><div class="s-kicker">La solucion</div><h2 class="s-title sm">{{titulo_solucion}}</h2></div>
+  <div class="s-head"><div class="s-kicker">La solución</div><h2 class="s-title sm">{{titulo_solucion}}</h2></div>
   <div class="s-body">
     <div class="grid g3">
       <div class="scard"><div class="n">Hardware</div><h4>{{hw_titulo}}</h4><p>{{hw_desc}}</p></div>
       <div class="scard"><div class="n">Software</div><h4>{{sw_titulo}}</h4><p>{{sw_desc}}</p></div>
-      <div class="scard key"><div class="n">Operacion</div><h4>{{op_titulo}}</h4><p>{{op_desc}}</p></div>
+      <div class="scard key"><div class="n">Operación</div><h4>{{op_titulo}}</h4><p>{{op_desc}}</p></div>
     </div>
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
@@ -345,10 +380,10 @@ Header plus a three card grid (mark the standout card with `key`).
 Header plus a return table.
 ```html
 <section class="slide">
-  <div class="s-head"><div class="s-kicker">Retorno</div><h2 class="s-title sm">Proyeccion de retorno</h2></div>
+  <div class="s-head"><div class="s-kicker">Retorno</div><h2 class="s-title sm">Proyección de retorno</h2></div>
   <div class="s-body">
     <table class="stbl">
-      <thead><tr><th>Concepto</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th></tr></thead>
+      <thead><tr><th>Concepto</th><th class="num">Año 1</th><th class="num">Año 2</th><th class="num">Año 3</th></tr></thead>
       <tbody>
         <tr><td class="svc">{{fila_1}}</td><td class="num">{{a1_1}}</td><td class="num">{{a2_1}}</td><td class="num">{{a3_1}}</td></tr>
         <tr class="total"><td class="svc">{{fila_total}}</td><td class="num">{{a1_t}}</td><td class="num">{{a2_t}}</td><td class="num">{{a3_t}}</td></tr>
@@ -388,7 +423,7 @@ the reader gets the claim, then sees the proof. Do not add a `.figcap` here as w
   <div class="s-body">
     <div class="shot">
       <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
-      <img src="assets/producto/admin/01-panel-de-control.jpg" alt="Panel de control LeCharge">
+      <img src="assets/producto/admin/01-resumen.webp" alt="Panel de administración LeCharge">
     </div>
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>
@@ -413,7 +448,7 @@ capture on the left.
       </div>
       <div class="shot fill">
         <div class="chrome"><i></i><i></i><i></i><span class="url">admin.lecharge.co</span></div>
-        <img src="assets/producto/admin/03-sesiones-e-ingresos.jpg" alt="Sesiones e ingresos">
+        <img src="assets/producto/admin/02-sesiones.webp" alt="Sesiones de carga">
       </div>
     </div>
   </div>
@@ -436,15 +471,15 @@ roomy) or `g5` (five, tight). Never more than five, and never a single phone alo
   <div class="s-body">
     <div class="phones g3">
       <div class="step">
-        <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+        <div class="phone"><img src="assets/producto/terminal/01-seleccion-de-cargador.webp" alt="Selección de cargador"></div>
         <p class="cap"><b>1. Elige el cargador</b>{{paso_1}}</p>
       </div>
       <div class="step">
-        <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.png" alt="Metodo de pago"></div>
+        <div class="phone"><img src="assets/producto/terminal/04-metodo-de-pago.webp" alt="Método de pago"></div>
         <p class="cap"><b>2. Paga</b>{{paso_2}}</p>
       </div>
       <div class="step">
-        <div class="phone"><img src="assets/producto/terminal/07-confirmacion.png" alt="Carga iniciada"></div>
+        <div class="phone"><img src="assets/producto/terminal/07-confirmacion.webp" alt="Carga iniciada"></div>
         <p class="cap"><b>3. Carga</b>{{paso_3}}</p>
       </div>
     </div>
@@ -461,11 +496,11 @@ Two panel captures side by side, each with a short caption.
   <div class="s-body">
     <div class="shots2">
       <div>
-        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-sesiones.webp" alt="Sesiones en vivo"></div>
         <p class="figcap">{{pie_1}}</p>
       </div>
       <div>
-        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/04-tarifas-y-precios.jpg" alt="Tarifas y precios"></div>
+        <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/04-config-sitio.webp" alt="Configuración del sitio"></div>
         <p class="figcap">{{pie_2}}</p>
       </div>
     </div>
@@ -498,7 +533,7 @@ numeral always sits on the rail's side.
   <div class="ghost r">01</div>
   <div class="s-body">
     <div class="paso-grid">
-      <div class="phone lg"><img src="assets/producto/terminal/01-seleccion-de-cargador.png" alt="Seleccion de cargador"></div>
+      <div class="phone lg"><img src="assets/producto/terminal/01-seleccion-de-cargador.webp" alt="Selección de cargador"></div>
       <div class="rail">
         <div class="s-kicker">Paso 1 &middot; Cargador</div>
         <h2>{{titulo_paso}}</h2>
@@ -546,7 +581,7 @@ line that must land. Mark the card you want to lead with as `key`.
 ```html
 <section class="slide">
   <div class="s-head">
-    <div class="s-kicker">Como funciona</div>
+    <div class="s-kicker">Cómo funciona</div>
     <h2 class="s-title">{{titulo}}</h2>
     <p class="s-lead">{{bajada}}</p>
   </div>
@@ -585,19 +620,19 @@ kicker, title and description.
 ```html
 <section class="slide">
   <div class="s-head">
-    <div class="s-kicker">Configuracion</div>
+    <div class="s-kicker">Configuración</div>
     <h2 class="s-title sm">{{titulo}}</h2>
     <p class="s-lead">{{bajada}}</p>
   </div>
   <div class="s-body">
     <div class="shots2">
       <div>
-        <div class="shot crop"><img src="assets/producto/admin/04-tarifas-y-precios.jpg" alt="Tarifas"></div>
-        <div class="capblock"><div class="n">Precios y facturacion</div><h4>{{titulo_1}}</h4><p>{{texto_1}}</p></div>
+        <div class="shot crop"><img src="assets/producto/admin/04-config-sitio.webp" alt="Tarifas"></div>
+        <div class="capblock"><div class="n">Precios y facturación</div><h4>{{titulo_1}}</h4><p>{{texto_1}}</p></div>
       </div>
       <div>
-        <div class="shot crop"><img src="assets/producto/admin/06-politicas-de-uso.jpg" alt="Politicas"></div>
-        <div class="capblock"><div class="n">Politicas y tarifas</div><h4>{{titulo_2}}</h4><p>{{texto_2}}</p></div>
+        <div class="shot crop"><img src="assets/producto/admin/03-sitios-mapa.webp" alt="Políticas"></div>
+        <div class="capblock"><div class="n">Políticas y tarifas</div><h4>{{titulo_2}}</h4><p>{{texto_2}}</p></div>
       </div>
     </div>
   </div>
@@ -650,13 +685,13 @@ that work:
 - Inside `slide-solucion`, replace the third `.scard` with a capture so the grid reads
   claim, claim, proof.
 - Inside `slide-retorno`, put the return table in a `.split` rail and
-  `03-sesiones-e-ingresos.jpg` beside it, so the numbers sit next to the screen they come
+  `02-sesiones.webp` beside it, so the numbers sit next to the screen they come
   from.
 
 ```html
 <div class="split rev">
   <div class="rail"><h4>{{titulo}}</h4><p>{{texto}}</p></div>
-  <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-monitoreo-en-vivo.jpg" alt="Monitoreo en vivo"></div>
+  <div class="shot fill"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/producto/admin/02-sesiones.webp" alt="Sesiones en vivo"></div>
 </div>
 ```
 
@@ -664,12 +699,12 @@ that work:
 Header plus a contact strip.
 ```html
 <section class="slide">
-  <div class="s-head"><div class="s-kicker">Proximos pasos</div><h2 class="s-title">Avancemos juntos</h2><p class="s-lead">{{cierre_texto}}</p></div>
+  <div class="s-head"><div class="s-kicker">Próximos pasos</div><h2 class="s-title">Avancemos juntos</h2><p class="s-lead">{{cierre_texto}}</p></div>
   <div class="s-body top">
     <div class="endrow">
       <div><div class="lbl">Contacto</div><b>{{contacto_nombre}}</b><p>{{contacto_cargo}}</p></div>
       <div><div class="lbl">Correo</div><b>{{contacto_email}}</b></div>
-      <div><div class="lbl">Telefono</div><b>{{contacto_tel}}</b></div>
+      <div><div class="lbl">Teléfono</div><b>{{contacto_tel}}</b></div>
     </div>
   </div>
   <div class="s-foot"><span class="b"><img src="assets/brand/logo.svg" alt="LeCharge"><span class="sub">Confidencial</span></span><span class="pg"></span></div>

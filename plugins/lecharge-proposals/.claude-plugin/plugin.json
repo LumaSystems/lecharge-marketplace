@@ -1,10 +1,20 @@
 {
   "name": "lecharge-proposals",
   "displayName": "LeCharge Proposals",
-  "version": "0.3.0",
-  "description": "Generate on-brand LeCharge client proposals through a Spanish conversation, output HTML and PDF.",
-  "author": { "name": "LumaSystems" },
+  "version": "0.4.0",
+  "description": "On-brand LeCharge client proposals from ready bases (operators, space owners, fleets, load study), plus the client images that go with them.",
+  "author": {
+    "name": "LeCharge SAS"
+  },
   "homepage": "https://lecharge.co",
-  "keywords": ["lecharge", "proposals", "pdf"],
-  "dependencies": [{ "name": "lecharge-core" }]
+  "keywords": [
+    "lecharge",
+    "proposals",
+    "pdf"
+  ],
+  "dependencies": [
+    {
+      "name": "lecharge-core"
+    }
+  ]
 }

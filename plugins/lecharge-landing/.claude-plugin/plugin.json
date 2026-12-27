@@ -1,10 +1,21 @@
 {
   "name": "lecharge-landing",
   "displayName": "LeCharge Landing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Make on-brand edits to the LeCharge landing site (blogs, sections, copy) via safe pull requests.",
-  "author": { "name": "LumaSystems" },
+  "author": {
+    "name": "LeCharge SAS"
+  },
   "homepage": "https://lecharge.co",
-  "keywords": ["lecharge", "landing", "blog", "content"],
-  "dependencies": [{ "name": "lecharge-core" }]
+  "keywords": [
+    "lecharge",
+    "landing",
+    "blog",
+    "content"
+  ],
+  "dependencies": [
+    {
+      "name": "lecharge-core"
+    }
+  ]
 }

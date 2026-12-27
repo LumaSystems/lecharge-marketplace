@@ -79,3 +79,14 @@ test('every product capture has a catalog entry and the reverse', async () => {
   assert.deepEqual(catalog.entries.map((e) => e.file).sort(), files.sort());
   for (const e of catalog.entries) for (const k of ['shows', 'use', 'caption', 'refresh']) assert.ok(e[k], `${e.file}: ${k}`);
 });
+
+test('client-assets pages pass the brand gate and load without a browser', async () => {
+  const code = [
+    'import sys; sys.path.insert(0, sys.argv[1])',
+    'import assets, brand_gate',
+    'logo = {"archivo": "x.png", "estilo": "normal", "ficha": True}',
+    'for d in (assets.group_page(logo), assets.season_page(logo, "Feliz", "Navidad", "Que llegue con la carga llena.")):',
+    '    assert brand_gate.check(d)[0] == []',
+  ].join('\n');
+  await run('python3', ['-c', code, path.join(SKILL, '../client-assets')], { env });
+});
