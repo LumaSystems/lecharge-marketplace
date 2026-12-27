@@ -27,10 +27,23 @@ def shape(ratio):
     return "normal"
 
 
+def light(rgb):
+    """Un color que se pierde sobre blanco."""
+    r, g, b = rgb
+    return 0.299 * r + 0.587 * g + 0.114 * b > 185
+
+
+def hex_rgb(c):
+    c = {"white": "#fff", "black": "#000"}.get(c, c).lstrip("#")
+    if len(c) == 3:
+        c = "".join(x * 2 for x in c)
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
 def svg_intake(data, out):
     text = data.decode("utf-8", "replace")
-    colors = {c.lower() for c in re.findall(r"(?:fill|stroke)\s*[:=]\s*[\"']?\s*(#[0-9a-fA-F]{3,6}|white|black)", text)}
-    white = bool(colors) and colors <= {"#fff", "#ffffff", "white"}
+    colors = {c.lower() for c in re.findall(r"(?:fill|stroke|stop-color)\s*[:=]\s*[\"']?\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|white|black)", text)}
+    white = bool(colors) and all(light(hex_rgb(c)) for c in colors)
     box = re.search(r"viewBox\s*=\s*[\"']\s*[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)", text)
     ratio = float(box.group(1)) / float(box.group(2)) if box else 2.0
     out.write_bytes(data)
@@ -39,7 +52,7 @@ def svg_intake(data, out):
 
 def raster_intake(data, out):
     try:
-        from PIL import Image, ImageChops
+        from PIL import Image, ImageChops, ImageFilter
     except ImportError:
         sys.exit("Falta Pillow: python3 -m pip install --user pillow")
     im = Image.open(io.BytesIO(data)).convert("RGBA")
@@ -57,11 +70,20 @@ def raster_intake(data, out):
             opaque_square = abs(im.width / im.height - 1) < 0.15
     if box:
         im = im.crop(box)
+    # Ficha oscura si buena parte del borde visible del logo se perdería sobre blanco.
     small = im.copy()
-    small.thumbnail((200, 200))
-    px = [p for p in small.get_flattened_data()] if hasattr(small, "get_flattened_data") else list(small.getdata())
-    solid = [p for p in px if p[3] > 128]
-    white = transparent and bool(solid) and sum(min(p[:3]) > 225 for p in solid) / len(solid) > 0.95
+    small.thumbnail((400, 400))
+    solid = small.getchannel("A").point(lambda v: 255 if v > 128 else 0)
+    padded = Image.new("L", (solid.width + 4, solid.height + 4), 0)
+    padded.paste(solid, (2, 2))
+    inner = padded.filter(ImageFilter.MinFilter(3)).crop((2, 2, 2 + solid.width, 2 + solid.height))
+    edge = ImageChops.subtract(solid, inner).load()
+    rgb = small.convert("RGB").load()
+    border = [rgb[x, y] for y in range(small.height) for x in range(small.width) if edge[x, y]]
+    # Un rectángulo lleno trae su propio fondo: no necesita ficha.
+    bbox = solid.getbbox()
+    filled = bbox and solid.crop(bbox).histogram()[255] / ((bbox[2] - bbox[0]) * (bbox[3] - bbox[1])) > 0.85
+    white = transparent and not filled and bool(border) and sum(light(c) for c in border) / len(border) > 0.35
     if im.height > 240:
         im = im.resize((round(im.width * 240 / im.height), 240), Image.LANCZOS)
     im.save(out, optimize=True)

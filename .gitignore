@@ -34,3 +34,4 @@ plugins/**/node_modules/
 # scratch PDF/HTML render outputs
 *.local.html
 *.local.pdf
+__pycache__/
