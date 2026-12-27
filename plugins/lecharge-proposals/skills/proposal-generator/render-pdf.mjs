@@ -2,14 +2,18 @@
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { access } from 'node:fs/promises';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync, mkdirSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-const [input, output] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const pngFlag = args.indexOf('--png');
+const pngArg = pngFlag >= 0 ? args.splice(pngFlag, 2)[1] : null;
+const [input, output] = args;
 if (!input || !output) {
-  console.error('usage: render-pdf <input.html> <output.pdf>');
+  console.error('usage: render-pdf <input.html> <output.pdf> [--png <dir>]');
   process.exit(2);
 }
 try { await access(input); } catch { console.error(`input not found: ${input}`); process.exit(2); }
@@ -62,6 +66,58 @@ function findChrome() {
   return common.find((p) => { try { return existsSync(p); } catch { return false; } }) || undefined;
 }
 
+// Runs inside the page: missing images, content that reaches the slide footer
+// or leaves the slide, and one-line titles that wrapped.
+function checkLayout() {
+  const broken = [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.getAttribute('src'));
+  const warnings = [];
+  document.querySelectorAll('section.slide').forEach((slide, n) => {
+    const box = slide.getBoundingClientRect();
+    const foot = slide.querySelector('.s-foot');
+    const limit = foot ? foot.getBoundingClientRect().top - 2 : box.bottom - 2;
+    let low = 0;
+    let wide = 0;
+    slide.querySelectorAll('.s-head *, .s-body *, .cover-inner *').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.height || el.closest('svg')) return;
+      low = Math.max(low, r.bottom - limit);
+      wide = Math.max(wide, r.right - box.right, box.left - r.left);
+    });
+    slide.querySelectorAll('.phone .screen').forEach((el) => {
+      if (el.scrollHeight > el.clientHeight + 1) warnings.push(`slide ${n + 1}: the phone screen content is cut off`);
+    });
+    if (low > 0) warnings.push(`slide ${n + 1}: content reaches the footer or the edge by ${Math.round(low)}px`);
+    if (wide > 1) warnings.push(`slide ${n + 1}: content leaves the slide sideways by ${Math.round(wide)}px`);
+    const title = slide.querySelector('.s-title.sm');
+    if (title && title.getBoundingClientRect().height > parseFloat(getComputedStyle(title).lineHeight) * 1.5) {
+      warnings.push(`slide ${n + 1}: the title wraps to two lines`);
+    }
+  });
+  return { broken, warnings };
+}
+
+// One PNG per PDF page: pdftoppm, else pypdfium2, else screenshots of each block.
+async function raster(page, pdf, dir) {
+  mkdirSync(dir, { recursive: true });
+  for (const f of readdirSync(dir)) if (/^p-\d+\.png$/.test(f)) rmSync(path.join(dir, f));
+  const list = () => readdirSync(dir).filter((f) => /^p-\d+\.png$/.test(f)).sort();
+  const py = [
+    'import sys, pypdfium2 as p',
+    'd = p.PdfDocument(sys.argv[1])',
+    'for i in range(len(d)): d[i].render(scale=1.1).to_pil().save(f"{sys.argv[2]}/p-{i+1:02d}.png")',
+  ].join('\n');
+  for (const [cmd, a] of [['pdftoppm', ['-png', '-r', '80', pdf, path.join(dir, 'p')]], ['python3', ['-c', py, pdf, dir]]]) {
+    try {
+      execFileSync(cmd, a, { stdio: 'ignore' });
+      if (list().length) return list();
+    } catch { /* try next */ }
+  }
+  console.warn('LAYOUT no PDF rasteriser (pdftoppm or pypdfium2): images are screenshots, also open the PDF');
+  const blocks = await page.$$('section.slide, section.page');
+  for (const [i, b] of blocks.entries()) await b.screenshot({ path: path.join(dir, `p-${String(i + 1).padStart(2, '0')}.png`) });
+  return list();
+}
+
 const puppeteer = loadPuppeteer();
 if (!puppeteer) {
   console.error('puppeteer is not available. Install it once into your render cache:');
@@ -104,8 +160,23 @@ try {
       '</div>';
   }
 
+  // A deck slide is 338.67mm x 190.5mm: 1280 x 720 CSS px.
+  await page.setViewport({ width: 1280, height: 720 });
+  await page.emulateMediaType('print');
+  const report = await page.evaluate(checkLayout);
+  if (report.broken.length) {
+    console.error(`images that did not load: ${report.broken.join(', ')}`);
+    process.exitCode = 4;
+  }
+  for (const w of report.warnings) console.warn(`LAYOUT ${w}`);
+
   await page.pdf(opts);
   console.log(`wrote ${output}`);
+
+  const pngDir = path.resolve(pngArg || output.replace(/\.pdf$/i, '') + '-paginas');
+  const pages = await raster(page, path.resolve(output), pngDir);
+  console.log(`wrote ${pages.length} page images to ${pngDir}`);
+  console.log('Look at EVERY page image before delivering.');
 } catch (err) {
   console.error(`PDF render failed: ${err.message}`);
   console.error('The HTML is still valid and can be printed to PDF from a browser as a fallback.');

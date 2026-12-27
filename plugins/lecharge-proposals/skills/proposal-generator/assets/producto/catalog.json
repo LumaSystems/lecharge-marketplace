@@ -3,108 +3,84 @@
  "note": "Fuente de verdad del catálogo de capturas. CATALOGO.md es la versión para leer. Cada archivo de esta carpeta tiene su entrada aquí.",
  "entries": [
   {
-   "file": "admin/01-panel-de-control.jpg",
+   "file": "admin/01-resumen.webp",
    "group": "admin",
-   "shows": "Mapa de la red con el menú lateral LeCharge y la tarjeta \"Red de Carga\": ubicaciones, cargadores en línea y estado de los puertos.",
-   "use": "La captura por defecto del panel. La que mejor comunica \"esto es un producto real\". Ideal para la diapositiva de solución o de software.",
-   "caption": "Panel de control: toda la red en un mapa, con el estado de cada puerto en tiempo real.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80."
+   "shows": "Resumen del panel de administración: energía entregada, ingresos, sesiones, tasa de éxito, utilización, energía por día y horas pico.",
+   "use": "La captura por defecto del panel: resume el negocio en una pantalla.",
+   "caption": "Resumen de la red: energía, ingresos, sesiones y horas pico en una sola pantalla.",
+   "refresh": "Abre el panel de administración con datos de demostración (nunca producción ni staging con personas reales), captura a 1600x1000 y expórtala a 1600 px de ancho en WebP calidad 80."
   },
   {
-   "file": "admin/02-monitoreo-en-vivo.jpg",
+   "file": "admin/02-sesiones.webp",
    "group": "admin",
-   "shows": "Detalle de un cargador cargando: puerto, conector, kW instantáneos, gráfica de energía en vivo y las tarjetas de Potencia Actual, Energía Entregada y Costo Actual.",
-   "use": "Cuando el cliente pregunta por control operativo o telemetría. La más fuerte técnicamente.",
-   "caption": "Monitoreo en vivo: potencia, energía y costo de cada sesión, segundo a segundo.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80. Hazla con un cargador simulado en carga."
+   "shows": "Sesiones de carga: las activas en vivo (energía, potencia, duración, costo) y el historial con monto pagado y estado.",
+   "use": "Cuando el tema es operación, ingresos o conciliación.",
+   "caption": "Cada sesión queda registrada con su energía, su pago y su estado, y las activas se ven en vivo.",
+   "refresh": "Abre el panel de administración con datos de demostración (nunca producción ni staging con personas reales), captura a 1600x1000 y expórtala a 1600 px de ancho en WebP calidad 80."
   },
   {
-   "file": "admin/03-sesiones-e-ingresos.jpg",
+   "file": "admin/03-sitios-mapa.webp",
    "group": "admin",
-   "shows": "Tabla \"Sesiones de carga\" con ID, cargador, conductor, fecha, duración, kWh, costo en COP, estado de pago y estado de sesión.",
-   "use": "Cuando el tema es ingresos, conciliación o reportería. La más fuerte comercialmente.",
-   "caption": "Cada sesión queda registrada con su energía, su costo y su estado de pago.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80. Oculta o reemplaza los datos de conductores reales antes de capturar."
+   "shows": "Sitios en una lista y en el mapa, con cargadores, puertos disponibles y estado.",
+   "use": "Cuando la propuesta cubre varias sedes.",
+   "caption": "Todas las sedes en un mapa, con el estado de cada cargador.",
+   "refresh": "Abre el panel de administración con datos de demostración (nunca producción ni staging con personas reales), captura a 1600x1000 y expórtala a 1600 px de ancho en WebP calidad 80."
   },
   {
-   "file": "admin/04-tarifas-y-precios.jpg",
+   "file": "admin/04-config-sitio.webp",
    "group": "admin",
-   "shows": "Configuración de tarifa con los tres modos de precio (Precio Fijo, TOU / Código de Tarifa, Spot + Margen) y la configuración de pagos e impuestos.",
-   "use": "Cuando la propuesta habla de modelo de cobro, tarifas diferenciadas u operación privada sin cobro.",
-   "caption": "Tres modelos de tarifa: precio fijo, por franja horaria o indexado al spot más margen.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80."
+   "shows": "Configuración de un sitio: visibilidad, precio por kWh, políticas (límite de sesión, cuota de inactividad) e impuestos.",
+   "use": "Cuando el tema es el modelo de cobro o las políticas por sede.",
+   "caption": "Cada sede define su precio y sus políticas de uso.",
+   "refresh": "Abre el panel de administración con datos de demostración (nunca producción ni staging con personas reales), captura a 1600x1000 y expórtala a 1600 px de ancho en WebP calidad 80."
   },
   {
-   "file": "admin/05-cargadores-de-la-ubicacion.jpg",
-   "group": "admin",
-   "shows": "Ficha de una ubicación con su dirección, modo de consumo y la lista de cargadores (modelo, potencia, estado, multiplicador de precio, puertos).",
-   "use": "Cuando la propuesta cubre varias sedes o un parque mixto de cargadores AC y DC.",
-   "caption": "Cada sede administra su propio parque de cargadores AC y DC desde un mismo lugar.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80."
-  },
-  {
-   "file": "admin/06-politicas-de-uso.jpg",
-   "group": "admin",
-   "shows": "Políticas de la ubicación: duración máxima de sesión, tarifa por inactividad, reservaciones e incomparecencias.",
-   "use": "Cuando el cliente tiene un problema de rotación, parqueo ocupado o flota compartida.",
-   "caption": "Políticas por sede: duración máxima, tarifa por inactividad y reservas.",
-   "refresh": "Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80."
-  },
-  {
-   "file": "terminal/01-seleccion-de-cargador.png",
+   "file": "terminal/01-seleccion-de-cargador.webp",
    "group": "terminal",
-   "shows": "Pantalla de inicio: \"Hola, toca el cargador donde conectaste tu vehículo\", con los cargadores disponibles, su potencia y su estado.",
-   "use": "Primer paso de cualquier flujo. También sirve sola para mostrar disponibilidad en vivo.",
-   "caption": "El conductor elige el cargador donde ya conectó su vehículo.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "shows": "Pantalla de inicio: \"Hola, toca el puerto donde conectaste tu vehículo\", con cada cargador, sus puertos, el precio por kWh y el estado.",
+   "use": "Primer paso de cualquier flujo. También sirve sola para mostrar disponibilidad y precio en vivo.",
+   "caption": "El conductor toca el puerto donde conectó su vehículo y ve el precio antes de empezar.",
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
-   "file": "terminal/02-eleccion-de-monto.png",
+   "file": "terminal/02-eleccion-de-monto.webp",
    "group": "terminal",
-   "shows": "\"¿Cuánto quieres cargar?\" con montos sugeridos y Carga máxima seleccionada: 22,5 kWh, aprox. 1 h 1 min a $1.700/kWh.",
-   "use": "Cuando quieres mostrar que el conductor carga al máximo. Alternativa a la 03, no uses las dos juntas.",
-   "caption": "El conductor carga por monto o al máximo, con el estimado de energía y tiempo a la vista.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "shows": "\"¿Cuánto quieres cargar?\" con Carga máxima seleccionada: kWh estimados, tiempo aproximado, precio por kWh y total.",
+   "use": "Cuando quieres mostrar que el conductor puede cargar al máximo. Alternativa a la 03, no uses las dos juntas.",
+   "caption": "El conductor elige cuánto cargar y ve kWh, tiempo y costo antes de pagar.",
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
-   "file": "terminal/03-monto-fijo.png",
+   "file": "terminal/03-monto-fijo.webp",
    "group": "terminal",
-   "shows": "La misma pantalla con $20.000 seleccionado: 11,8 kWh, aprox. 32 min.",
+   "shows": "La misma pantalla con $20.000 seleccionado y su estimado de energía y tiempo.",
    "use": "Cuando quieres mostrar compra por monto fijo. Alternativa a la 02.",
-   "caption": "Carga por monto: $20.000 son 11,8 kWh y unos 32 minutos.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "caption": "Carga por monto fijo, con la energía y el tiempo estimados a la vista.",
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
-   "file": "terminal/04-metodo-de-pago.png",
+   "file": "terminal/04-metodo-de-pago.webp",
    "group": "terminal",
-   "shows": "\"Confirma tu carga\": resumen de cargador y energía, total, celular para avisos por WhatsApp y elección entre Datáfono y Bre-B (QR).",
-   "use": "Cuando el tema es medios de pago. Muestra que hay tarjeta y transferencia.",
-   "caption": "Pago con datáfono o con Bre-B, y aviso por WhatsApp durante la carga.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "shows": "\"Confirma tu carga\": resumen, precio con IVA, celular para avisos por WhatsApp y elección entre datáfono (débito o crédito) y Bre-B.",
+   "use": "Cuando el tema es medios de pago.",
+   "caption": "Pago con datáfono, débito o crédito, o con Bre-B.",
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
-   "file": "terminal/05-documento-breb.png",
-   "group": "terminal",
-   "shows": "Bre-B seleccionado, con tipo y número de documento y el botón Pagar.",
-   "use": "Solo si la propuesta entra en el detalle de Bre-B. En un flujo corto, sáltala.",
-   "caption": "Bre-B pide solo el documento del conductor.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
-  },
-  {
-   "file": "terminal/06-codigo-qr.png",
+   "file": "terminal/06-codigo-qr.webp",
    "group": "terminal",
    "shows": "\"Paga con Bre-B\": QR para escanear desde la app bancaria, con cuenta regresiva de vencimiento.",
-   "use": "El momento de pago. Fuerte si el cliente valora no manejar efectivo ni datáfono.",
+   "use": "El momento de pago con Bre-B.",
    "caption": "El conductor escanea el QR desde su app bancaria y paga en segundos.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
-   "file": "terminal/07-confirmacion.png",
+   "file": "terminal/07-confirmacion.webp",
    "group": "terminal",
    "shows": "\"¡Carga iniciada!\" con aviso por WhatsApp y un QR para seguir la carga en vivo desde el celular.",
    "use": "Cierre del flujo. Muestra que la experiencia sigue después del pago.",
    "caption": "Carga iniciada: el conductor la sigue en vivo desde su celular.",
-   "refresh": "Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG."
+   "refresh": "Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82."
   },
   {
    "file": "orion/01-resumen-del-patio.webp",

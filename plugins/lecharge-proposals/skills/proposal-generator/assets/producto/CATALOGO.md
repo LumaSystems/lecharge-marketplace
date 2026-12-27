@@ -30,40 +30,34 @@ Capturas horizontales, 1600 px de ancho. Usan el componente `.shot` (marco de na
 
 | Archivo | Qué muestra | Cuándo usarla | Pie de foto sugerido |
 |---|---|---|---|
-| `01-panel-de-control.jpg` | Mapa de la red con el menú lateral LeCharge y la tarjeta "Red de Carga": ubicaciones, cargadores en línea y estado de los puertos. | La captura por defecto del panel. La que mejor comunica "esto es un producto real". Ideal para la diapositiva de solución o de software. | Panel de control: toda la red en un mapa, con el estado de cada puerto en tiempo real. |
-| `02-monitoreo-en-vivo.jpg` | Detalle de un cargador cargando: puerto, conector, kW instantáneos, gráfica de energía en vivo y las tarjetas de Potencia Actual, Energía Entregada y Costo Actual. | Cuando el cliente pregunta por control operativo o telemetría. La más fuerte técnicamente. | Monitoreo en vivo: potencia, energía y costo de cada sesión, segundo a segundo. |
-| `03-sesiones-e-ingresos.jpg` | Tabla "Sesiones de carga" con ID, cargador, conductor, fecha, duración, kWh, costo en COP, estado de pago y estado de sesión. | Cuando el tema es ingresos, conciliación o reportería. La más fuerte comercialmente. | Cada sesión queda registrada con su energía, su costo y su estado de pago. |
-| `04-tarifas-y-precios.jpg` | Configuración de tarifa con los tres modos de precio (Precio Fijo, TOU / Código de Tarifa, Spot + Margen) y la configuración de pagos e impuestos. | Cuando la propuesta habla de modelo de cobro, tarifas diferenciadas u operación privada sin cobro. | Tres modelos de tarifa: precio fijo, por franja horaria o indexado al spot más margen. |
-| `05-cargadores-de-la-ubicacion.jpg` | Ficha de una ubicación con su dirección, modo de consumo y la lista de cargadores (modelo, potencia, estado, multiplicador de precio, puertos). | Cuando la propuesta cubre varias sedes o un parque mixto de cargadores AC y DC. | Cada sede administra su propio parque de cargadores AC y DC desde un mismo lugar. |
-| `06-politicas-de-uso.jpg` | Políticas de la ubicación: duración máxima de sesión, tarifa por inactividad, reservaciones e incomparecencias. | Cuando el cliente tiene un problema de rotación, parqueo ocupado o flota compartida. | Políticas por sede: duración máxima, tarifa por inactividad y reservas. |
+| `01-resumen.webp` | Resumen del panel de administración: energía entregada, ingresos, sesiones, tasa de éxito, utilización, energía por día y horas pico. | La captura por defecto del panel: resume el negocio en una pantalla. | Resumen de la red: energía, ingresos, sesiones y horas pico en una sola pantalla. |
+| `02-sesiones.webp` | Sesiones de carga: las activas en vivo (energía, potencia, duración, costo) y el historial con monto pagado y estado. | Cuando el tema es operación, ingresos o conciliación. | Cada sesión queda registrada con su energía, su pago y su estado, y las activas se ven en vivo. |
+| `03-sitios-mapa.webp` | Sitios en una lista y en el mapa, con cargadores, puertos disponibles y estado. | Cuando la propuesta cubre varias sedes. | Todas las sedes en un mapa, con el estado de cada cargador. |
+| `04-config-sitio.webp` | Configuración de un sitio: visibilidad, precio por kWh, políticas (límite de sesión, cuota de inactividad) e impuestos. | Cuando el tema es el modelo de cobro o las políticas por sede. | Cada sede define su precio y sus políticas de uso. |
 
-**Cómo refrescarlas.** Cada captura trae su receta en `catalog.json` (campo `refresh`). Receta base: Abre el panel de administración de staging con datos de demostración (nunca producción), captura la pantalla a 1600 px de ancho y expórtala como JPEG de calidad 80.
+**Cómo refrescarlas.** Abre el panel de administración con datos de demostración (nunca producción ni staging con personas reales), captura a 1600x1000 y expórtala a 1600 px de ancho en WebP calidad 80. En `01-resumen` recorta la tarjeta "Reparto": muestra una comisión de ejemplo que no debe verse en una propuesta.
 
 ## terminal/ (terminal de autoservicio en el cargador)
 
-Capturas verticales de teléfono, 1000 px de alto. Usan el componente `.phone` (marco de
-dispositivo). Las siete en orden son el flujo completo de pago Bre-B.
+Capturas verticales, 540x960. Usan el componente `.phone` (marco de dispositivo).
 
 | Archivo | Qué muestra | Cuándo usarla | Pie de foto sugerido |
 |---|---|---|---|
-| `01-seleccion-de-cargador.png` | Pantalla de inicio: "Hola, toca el cargador donde conectaste tu vehículo", con los cargadores disponibles, su potencia y su estado. | Primer paso de cualquier flujo. También sirve sola para mostrar disponibilidad en vivo. | El conductor elige el cargador donde ya conectó su vehículo. |
-| `02-eleccion-de-monto.png` | "¿Cuánto quieres cargar?" con montos sugeridos y Carga máxima seleccionada: 22,5 kWh, aprox. 1 h 1 min a $1.700/kWh. | Cuando quieres mostrar que el conductor carga al máximo. Alternativa a la 03, no uses las dos juntas. | El conductor carga por monto o al máximo, con el estimado de energía y tiempo a la vista. |
-| `03-monto-fijo.png` | La misma pantalla con $20.000 seleccionado: 11,8 kWh, aprox. 32 min. | Cuando quieres mostrar compra por monto fijo. Alternativa a la 02. | Carga por monto: $20.000 son 11,8 kWh y unos 32 minutos. |
-| `04-metodo-de-pago.png` | "Confirma tu carga": resumen de cargador y energía, total, celular para avisos por WhatsApp y elección entre Datáfono y Bre-B (QR). | Cuando el tema es medios de pago. Muestra que hay tarjeta y transferencia. | Pago con datáfono o con Bre-B, y aviso por WhatsApp durante la carga. |
-| `05-documento-breb.png` | Bre-B seleccionado, con tipo y número de documento y el botón Pagar. | Solo si la propuesta entra en el detalle de Bre-B. En un flujo corto, sáltala. | Bre-B pide solo el documento del conductor. |
-| `06-codigo-qr.png` | "Paga con Bre-B": QR para escanear desde la app bancaria, con cuenta regresiva de vencimiento. | El momento de pago. Fuerte si el cliente valora no manejar efectivo ni datáfono. | El conductor escanea el QR desde su app bancaria y paga en segundos. |
-| `07-confirmacion.png` | "¡Carga iniciada!" con aviso por WhatsApp y un QR para seguir la carga en vivo desde el celular. | Cierre del flujo. Muestra que la experiencia sigue después del pago. | Carga iniciada: el conductor la sigue en vivo desde su celular. |
+| `01-seleccion-de-cargador.webp` | Pantalla de inicio: "Hola, toca el puerto donde conectaste tu vehículo", con cada cargador, sus puertos, el precio por kWh y el estado. | Primer paso de cualquier flujo. También sirve sola para mostrar disponibilidad y precio en vivo. | El conductor toca el puerto donde conectó su vehículo y ve el precio antes de empezar. |
+| `02-eleccion-de-monto.webp` | "¿Cuánto quieres cargar?" con Carga máxima seleccionada: kWh estimados, tiempo aproximado, precio por kWh y total. | Cuando quieres mostrar que el conductor puede cargar al máximo. Alternativa a la 03, no uses las dos juntas. | El conductor elige cuánto cargar y ve kWh, tiempo y costo antes de pagar. |
+| `03-monto-fijo.webp` | La misma pantalla con $20.000 seleccionado y su estimado de energía y tiempo. | Cuando quieres mostrar compra por monto fijo. Alternativa a la 02. | Carga por monto fijo, con la energía y el tiempo estimados a la vista. |
+| `04-metodo-de-pago.webp` | "Confirma tu carga": resumen, precio con IVA, celular para avisos por WhatsApp y elección entre datáfono (débito o crédito) y Bre-B. | Cuando el tema es medios de pago. | Pago con datáfono, débito o crédito, o con Bre-B. |
+| `06-codigo-qr.webp` | "Paga con Bre-B": QR para escanear desde la app bancaria, con cuenta regresiva de vencimiento. | El momento de pago con Bre-B. | El conductor escanea el QR desde su app bancaria y paga en segundos. |
+| `07-confirmacion.webp` | "¡Carga iniciada!" con aviso por WhatsApp y un QR para seguir la carga en vivo desde el celular. | Cierre del flujo. Muestra que la experiencia sigue después del pago. | Carga iniciada: el conductor la sigue en vivo desde su celular. |
 
-**Cómo refrescarlas.** Abre el terminal del conductor en el entorno de demostración (Helios en modo demo), captura la pantalla en vertical, 1000 px de alto, y expórtala como PNG.
+**Cómo refrescarlas.** Abre el terminal del conductor (Helios) en el entorno de demostración, captura en vertical a 1080x1920 con un número de celular de ejemplo (300 000 0000) y expórtala a 540 px de ancho en WebP calidad 82.
 
 ### Flujos recomendados para el terminal
 
-- **Flujo corto (3 capturas)**, para una diapositiva de apoyo: `01`, `04`, `07`.
-- **Flujo de pago (4 capturas)**, cuando Bre-B es el argumento: `01`, `04`, `06`, `07`.
-- **Flujo completo (5 capturas)**, para una diapositiva dedicada al terminal: `01`, `03`,
-  `04`, `06`, `07`.
+- **Corto (3 capturas)**, el de los decks: `02`, `04`, `07`.
+- **Completo (5 capturas)**: `01`, `02`, `04`, `06`, `07`.
 
-No pongas las siete. Cinco es el máximo legible en una diapositiva 16:9.
+No pongas más de cinco en una diapositiva 16:9.
 
 ## orion/ (plataforma de flotas, noche de demostración)
 

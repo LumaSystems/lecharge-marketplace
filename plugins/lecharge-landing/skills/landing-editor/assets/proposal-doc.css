@@ -204,7 +204,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 
 .tbl td.neg { color: var(--accent-deep); font-weight: 700; }
 .vig { display: inline-block; border: 1px solid var(--hair); border-radius: 999px; padding: 4px 14px; font-size: 9.4pt; color: var(--ink-2); }
 .vig b { color: var(--ink); }
-.bank { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; margin: 8px 0; break-inside: avoid; }
+.bank { display: grid; grid-template-columns: 1fr 1.45fr 1fr 1fr; border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; margin: 8px 0; break-inside: avoid; }
 .bank .cell { padding: 8px 12px; border-right: 1px solid var(--hair); }
 .bank .cell:last-child { border-right: 0; }
 .bank .lbl { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; color: var(--faint); }
