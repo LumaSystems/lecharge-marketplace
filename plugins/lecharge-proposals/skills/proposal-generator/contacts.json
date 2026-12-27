@@ -1,0 +1,11 @@
+{
+  "note": "Contactos de trabajo del equipo LeCharge que aparecen en las propuestas. Solo datos laborales. Nunca datos personales de clientes o conductores. Los datos bancarios NO viven aquí: se piden al generar el estudio.",
+  "company": { "name": "LeCharge SAS", "web": "lecharge.co" },
+  "people": {
+    "margie": { "name": "Margie Gregory", "title": "Equipo comercial", "email": "margie.gregory@lecharge.co", "phone": "+57 313 261 1588", "sales": true },
+    "yomary": { "name": "Yomary Maquiud", "title": "Equipo comercial", "email": "y.maquiud@lecharge.co", "phone": "+57 312 331 1722", "sales": true },
+    "alvin": { "name": "Alvin Gregory", "title": "", "email": "alvin@lecharge.co", "phone": "+57 321 714 2888", "sales": false },
+    "carolina": { "name": "Carolina Bueno", "title": "CEO", "email": "carolina.bueno@lecharge.co", "phone": "+57 320 484 1958", "sales": false }
+  },
+  "defaults": { "cpo": "margie", "espacios": "margie", "flotas": "alvin", "estudio": "carolina" }
+}
