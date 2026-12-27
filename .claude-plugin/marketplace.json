@@ -1,8 +1,10 @@
 {
   "name": "lecharge",
-  "owner": { "name": "LumaSystems" },
+  "owner": {
+    "name": "LeCharge SAS"
+  },
   "metadata": {
-    "description": "On-brand proposal and landing tools for the LeCharge commercial team."
+    "description": "LeCharge plugins: client proposals, CRM, work tracking, platform investigation and the landing site."
   },
   "plugins": [
     {
@@ -13,7 +15,7 @@
     {
       "name": "lecharge-proposals",
       "source": "./plugins/lecharge-proposals",
-      "description": "Generate on-brand client proposals as a vertical document or landscape deck, HTML and PDF."
+      "description": "Client proposals from ready bases (operators, space owners, fleets, load study) as PDF, and the client images that go with them."
     },
     {
       "name": "lecharge-landing",

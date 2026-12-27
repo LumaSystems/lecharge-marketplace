@@ -1,10 +1,10 @@
 {
   "name": "lecharge-core",
   "displayName": "LeCharge Core",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Orientation, brand rules, platform investigation through the LeCharge MCP, work tracking in Plane, and CRM client management in Twenty for all LeCharge skills. Install this first.",
   "author": {
-    "name": "LumaSystems"
+    "name": "LeCharge SAS"
   },
   "homepage": "https://lecharge.co",
   "keywords": [
@@ -17,17 +17,10 @@
     "crm"
   ],
   "userConfig": {
-    "composio_api_key": {
-      "type": "string",
-      "title": "Composio API key (legacy)",
-      "description": "Legacy: Attio and Linear, read-only until the T0+14-day decommission; not used by any skill. Optional (starts with ck_).",
-      "sensitive": true,
-      "required": false
-    },
     "plane_api_key": {
       "type": "string",
       "title": "Plane API token",
-      "description": "Personal API token from Plane, Profile settings, then Personal access tokens",
+      "description": "Your personal access token from https://plane.lecharge.co (avatar, Settings, Personal access tokens). Without it the plane server answers 401.",
       "sensitive": true,
       "required": false
     },

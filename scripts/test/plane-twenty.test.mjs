@@ -9,7 +9,7 @@ const read = (p) => readFile(path.join(root, p), 'utf8');
 const readJSON = async (p) => JSON.parse(await read(p));
 const CORE = 'plugins/lecharge-core';
 
-test('.mcp.json declares plane (header auth) and twenty (OAuth), and keeps composio', async () => {
+test('.mcp.json declares plane (header auth) and twenty (OAuth)', async () => {
   const mcp = await readJSON(`${CORE}/.mcp.json`);
   const plane = mcp.mcpServers?.plane;
   assert.ok(plane, 'missing mcpServers.plane');
@@ -22,7 +22,6 @@ test('.mcp.json declares plane (header auth) and twenty (OAuth), and keeps compo
   assert.equal(twenty.type, 'http');
   assert.equal(twenty.url, 'https://crm.lecharge.co/mcp');
   assert.equal(twenty.headers, undefined, 'twenty is OAuth only, no header');
-  assert.ok(mcp.mcpServers?.composio?.url, 'composio stays until the parallel period ends');
 });
 
 test('plugin.json userConfig, keywords and version for Plane and Twenty', async () => {
@@ -30,13 +29,11 @@ test('plugin.json userConfig, keywords and version for Plane and Twenty', async 
   assert.equal(m.userConfig.plane_api_key.sensitive, true);
   assert.equal(m.userConfig.plane_api_key.required, false, 'a required token would block the whole plugin');
   assert.equal(m.userConfig.plane_workspace_slug.default, 'lecharge');
-  assert.ok(m.userConfig.composio_api_key, 'composio_api_key stays');
   for (const k of ['plane', 'twenty']) assert.ok(m.keywords.includes(k), `keyword ${k}`);
   for (const k of ['linear', 'attio']) assert.ok(!m.keywords.includes(k), `keyword ${k} dropped`);
-  assert.equal(m.userConfig.composio_api_key.required, false, 'legacy composio key is optional');
   assert.equal(m.mcpServers, './.mcp.json');
   const [maj, min] = m.version.split('.').map(Number);
-  assert.ok(maj > 0 || min >= 6, `version ${m.version} not bumped to 0.6.0 or later`);
+  assert.ok(maj > 0 || min >= 7, `version ${m.version} not bumped to 0.7.0 or later`);
 });
 
 for (const skill of ['tracking', 'crm']) {
@@ -94,7 +91,7 @@ test('tracking description has the Twenty boundary and routes client follow-ups 
   const md = await read(`${CORE}/skills/tracking/SKILL.md`);
   assert.match(desc(md), /Not for lead or client tasks \(those are Twenty tasks, via crm\)/);
   assert.match(flat(md), /route it to `crm`/);
-  assert.match(md, /stateGroup IN openStates\(\)/);
+  assert.match(md, /pql` and structured filters are not supported/);
 });
 
 test('crm description has Spanish triggers; body names the Twenty tool grammar and task flow', async () => {
@@ -106,4 +103,10 @@ test('crm description has Spanish triggers; body names the Twenty tool grammar a
   assert.match(md, /taskTarget/);
   assert.match(md, /Qué tareas tengo\?/);
   assert.doesNotMatch(md, /as an attachment if you have the file/);
+});
+
+test('crm attaches the proposal with the upload tools, after confirmation', async () => {
+  const md = await read(`${CORE}/skills/crm/SKILL.md`);
+  for (const t of ['create_file_upload', 'complete_file_upload', 'create_one_attachment', 'targetOpportunityId']) assert.match(md, new RegExp(t));
+  assert.match(flat(md), /get a yes\*\*\. Nothing is uploaded or written before that/);
 });

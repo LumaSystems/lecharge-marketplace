@@ -17,58 +17,70 @@ workspace in `plane_workspace_slug`, default `lecharge`). There is no browser si
 
 ## Using the plane server
 
-The tools are one per resource, each with an `action` parameter. Examples:
+The server is `https://plane-mcp.lecharge.co/http/api-key/mcp`. It takes two headers: the
+personal access token as `Authorization: Bearer <token>` and the workspace slug
+(`lecharge`) as `X-Workspace-slug`. Each person uses their own token.
 
-- `workitem(action="list", project_id=..., pql='stateGroup = "started"')`
-- `workitem(action="create", project_id=..., name=...)`
+The tools are one per resource (`workitem`, `project`, `label`, `state`, `member`,
+`workitem_comment`, `workitem_link`, `workitem_relation`, `module`), each with an `action`
+parameter. Look up the exact parameters the server offers instead of guessing them. Never invent
+a tool or an action.
 
-Look up the exact tool names and parameters the server offers instead of guessing them. For
-filtering, call `get_pql_reference`: it documents the PQL query language used by the `pql`
-parameter. Never invent a tool, an action or a PQL field.
+**Our Plane is the Community edition, so filtering is limited:**
+
+- `workitem(action="list", project_id=...)` needs a `project_id`. Without it the server answers
+  "Page not found".
+- `pql` and structured filters are not supported, and `action="count"` does not work. List the
+  project (page with `cursor` and `per_page`) and filter the results yourself.
+- `workitem(action="search", query="...")` searches the whole workspace by text.
+- `workitem(action="retrieve_by_identifier", workitem_identifier="PD-12")` reads one item.
+  Add `expand="state,labels,assignees"` to get names instead of ids.
+- `member(action="me")` gives your user id, to pick out what is assigned to you.
 
 Follow the LeCharge brand rules from `using-lecharge`: answer in Spanish, never use an em dash.
 
 ## LeCharge Plane conventions (apply these when filing or updating)
 
-Projects:
-- `DEV` (Dev, today's LEC), `OPS` (Operations) and `COM` (Commercial).
-- File each work item in the project that owns the work. If the target project is missing,
-  file in DEV and say so, do not invent a project.
+Workspace `lecharge`. Development work lives in the project **Platform dev** (`PD`). There is
+also a `LeCharge` project for business items. There are no separate Operations or Commercial
+projects: check the live list with `project(action="list")` and, if the right one is not there,
+say so instead of inventing it.
 
-Labels (keep light): `landing`, `marketplace`, `infra`, plus `Feature` and `Bug`. Apply the
-label that matches the work (marketplace work to `marketplace`, landing work to `landing`,
-infra or CI to `infra`) plus `Feature` or `Bug` as fits.
+States in Platform dev: `Backlog`, `In progress`, `Needs owner` (a question or approval for the
+owner), `On staging`, `Blocked`, `Done`, `Cancelled`.
+
+Labels are per project and name the area (for example `mcp`, `crm`, `billing`, `terminal`,
+`hermes`, `ocpp`, `infra`, `ops`, `leti`, `watts`). Look up the labels of the project you are
+filing in and use the ones that fit. If none fits, say so and do not create it.
 
 Priorities: `urgent`, `high`, `medium`, `low`, `none`. Use the real value, never a number.
 
-Modules: use a Plane module to group related work ("Landing Page", "Marketplace"). A module belongs to one project. A cross-team initiative (for example a "Chint
-rollout") is one module of the same name in each project involved (OPS, COM and DEV), with
-blocking relations through `workitem_relation` for the handoffs between them.
-
-Labels are per project: look up the labels of the project you are filing in. If a label is
-missing there, say so and do not create it.
-
-Look up the real project, label, state and module ids with the list actions before creating or
+Look up the real project, label, state and member ids with the list actions before creating or
 updating.
+
+A write that answers `403` with an HTML page was blocked by the web firewall, which dislikes
+text that looks like SQL (for example "delete ... users", or some quoting). Rephrase and retry.
 
 ## What you can help with
 
-- "Que tengo asignado?": list work items assigned to the current user, for example with a PQL
-  filter on the assignee.
-- "Que sigue?": list open work items by priority, for the user or a project, for example
-  `stateGroup IN openStates()` ordered by priority (see `get_pql_reference`).
-- "Estado de <item>": look up a work item and summarize state, assignee, priority.
+- "Que tengo asignado?": get your id with `member(action="me")`, list the project's items and
+  keep the ones where you are an assignee and the state is not done or cancelled.
+- "Que sigue?": list the project's open items and order them by priority.
+- "Estado de <item>": `retrieve_by_identifier` and summarize state, assignee, priority, and the
+  latest comments (`workitem_comment`).
 - "Registra un seguimiento" (for dev or other non-lead work; a follow-up for a client goes to
-  `crm`): create a work item in the right project, with the right label and
-  module, confirming the details in Spanish before creating.
+  `crm`): create a work item in the right project, with the right label,
+  confirming the details in Spanish before creating.
 - "Marca como listo" / state change: update the work item's state, after confirming.
 
 ## How to behave
 
 1. Prefer the plane tools for anything about work items; do not guess data.
 2. For any change (create, update, comment, state change), restate what you are about to do in
-   Spanish, including the project, label, priority and module, and get a yes before calling a
+   Spanish, including the project, label and priority, and get a yes before calling a
    write action. Reads are free.
-3. Summarize results as a short Spanish list: work item name, state, priority, who owns it.
-4. If the plane tools fail with an auth error, tell the user to set their Plane token in the
-   plugin settings (create it in Plane, Profile settings, then Personal access tokens).
+3. Summarize results as a short Spanish list: identifier, name, state, priority, who owns it.
+4. If the plane tools fail with an auth error (`401 invalid_token`), the token is missing,
+   expired or revoked. The user creates one at https://plane.lecharge.co (avatar, Settings,
+   Personal access tokens), pastes it into the `plane_api_key` setting of the LeCharge Core
+   plugin (in Claude Code: `/plugin`, LeCharge Core, Configure options) and restarts the session.

@@ -13,9 +13,9 @@ on-brand client **proposals** using the LeCharge design system.
   and Twenty CRM (`session-investigation`, `tracking`, `crm` and the bundled LeCharge, Plane and
   Twenty MCP servers). Install this first. On first use of the `lecharge` server, sign in with
   your @lecharge.co Google account.
-- `plugins/lecharge-proposals/` proposal generator: asks whether the client wants a vertical
-  document or a landscape deck, then walks a conversation from content to HTML to PDF via
-  headless Chrome.
+- `plugins/lecharge-proposals/` proposal generator (ready bases for operators, space owners,
+  fleets and the load study, as Python builders that render with headless Chrome) and
+  `client-assets` (WhatsApp group image, seasonal image, logo pack).
 - `plugins/lecharge-landing/` on-brand landing page edits delivered via pull requests.
 - `.claude-plugin/marketplace.json` lists the plugins so Cowork can install them from this repo.
 

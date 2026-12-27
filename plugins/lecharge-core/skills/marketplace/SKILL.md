@@ -36,9 +36,9 @@ npm run check-sync
 `npm run check-sync` is the guard. If it reports `design drift detected`, someone edited a
 copy. Move the change into `packages/lecharge-ui/` and re-run `npm run sync`.
 
-Anything NOT on that list is plugin-local and is edited in place: `SKILL.md`, the worked
-examples under `example/`, `render-pdf.mjs`, and the product screenshots under
-`assets/producto/`. The sync config lives in `scripts/design-config.mjs`, which is the
+Anything NOT on that list is plugin-local and is edited in place: `SKILL.md`, the proposal
+`builders/` and `contacts.json`, the worked examples under `example/`, `render-pdf.mjs`, and
+the product captures under `assets/producto/` (each file needs its entry in `catalog.json`). The sync config lives in `scripts/design-config.mjs`, which is the
 authoritative list.
 
 ## Repo layout
@@ -83,7 +83,7 @@ on it), `lecharge-proposals`, `lecharge-landing`.
      "displayName": "LeCharge <Name>",
      "version": "0.1.0",
      "description": "<one line>",
-     "author": { "name": "LumaSystems" },
+     "author": { "name": "LeCharge SAS" },
      "homepage": "https://lecharge.co",
      "keywords": ["lecharge"],
      "dependencies": [{ "name": "lecharge-core" }]
@@ -153,6 +153,8 @@ a single one.
 - `npm run check-sync` says `design in sync`.
 - `npm test` is fully green.
 - The changed plugin's `version` went up.
-- If you touched a chassis or `COMPONENTS.md`, you re-rendered both worked examples under
-  `plugins/lecharge-proposals/skills/proposal-generator/example/` and reviewed every page.
-  The examples are what the generator copies, so a broken example ships broken proposals.
+- If you touched a chassis, `COMPONENTS.md` or a builder, you rendered the three base decks
+  and the study document, and looked at every page image. The builders are what every proposal
+  is made from, so a broken one ships broken proposals.
+- This repo is **public**. No client names, client rates, bank details, client or driver
+  personal data, in files or in captures.

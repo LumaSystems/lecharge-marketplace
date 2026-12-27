@@ -50,9 +50,12 @@ correct.
 
 Record tools follow the grammar `{operation}_{object}`, for example `find_many_people`. The
 operations are `find_one`, `find_many`, `create_one`, `create_many`, `update_one`,
-`update_many` and `delete_one`. Build the name from that grammar for `task`, `taskTarget`,
-`note` and `noteTarget`, and confirm it with `learn_tools` (pass your guessed name and it
-returns the closest real names) before the first write. Never invent a tool.
+`update_many` and `delete_one`. The `_many` reads and writes take the plural object name
+(`find_many_companies`), the `_one` ones the singular (`create_one_attachment`). Build the name
+from that grammar for `task`, `taskTarget`, `note`, `noteTarget` and `attachment`, and confirm
+it with `learn_tools` (pass your guessed name and it returns the closest real names) before the
+first write. When the server shows only `learn_tools` and `execute_tool`, call each tool through
+`execute_tool`. Never invent a tool.
 
 To create a task: create the `task` first, then one `taskTarget` record per company, person or
 opportunity it is linked to. A note works the same way with `note` and `noteTarget`.
@@ -72,11 +75,31 @@ opportunity it is linked to. A note works the same way with `note` and `noteTarg
   to the company, person or opportunity through the task targets. If one of the needs is
   product or dev work, hand that one to `tracking` for a Plane work item, then add a note on
   the Twenty record with the Plane item URL.
-- "Adjunta la propuesta / este documento": add a note on the Twenty record with the link to
-  the document (the default). Do not try to attach files: Twenty attachments need a file
-  upload that the MCP may not offer. Proposals come from
-  `lecharge-proposals:proposal-generator`; ad-hoc links come from the user. Do not invent a
-  hosting location: use whatever link you are given.
+- "Adjunta la propuesta / este documento": upload the file and hang it from the deal or the
+  company, following "Attach a proposal" below. Offer this after
+  `lecharge-proposals:proposal-generator` finishes.
+
+## Attach a proposal
+
+1. Find the company with `find_many_companies`, then its open opportunities. Attach to the
+   opportunity when there is one, otherwise to the company. If nothing matches, or several
+   do, ask; do not create a company or a deal on your own.
+2. Say in Spanish what you will do (file name, size, company or deal) and **get a yes**. Nothing
+   is uploaded or written before that.
+3. `create_file_upload` with `filename` and `size` (the exact byte length, `wc -c < file`). It
+   returns `fileId`, `uploadUrl` and `contentType`.
+4. Upload the bytes, without printing the URL:
+   `curl -sf -X PUT -H "Content-Type: <contentType>" --data-binary @"<file.pdf>" "<uploadUrl>"`
+5. `complete_file_upload` with `fileId`.
+6. `create_one_attachment` with `name` (the file name), `file: [{"fileId": "<fileId>",
+   "label": "<file name>"}]` and `targetOpportunityId` or `targetCompanyId`.
+7. Read the attachment back and report the record it hangs from.
+
+If the upload tools are not offered (they need the "upload file" permission), or the upload
+fails from this environment (Cowork may block the network), say so, leave a note on the record
+with the file name and where it is saved, and ask the user to drag the PDF onto the record in
+Twenty. Do not claim it was attached. Do not invent a hosting location or link. Never create
+test records in the live CRM.
 
 ## How to behave
 
@@ -93,4 +116,4 @@ opportunity it is linked to. A note works the same way with `note` and `noteTarg
    browser. If the plane tools fail with an auth error, tell the user to set their Plane token in
    the plugin settings (create it in Plane, Profile settings, then Personal access tokens).
 
-For the Plane side (projects, labels, priorities, modules), follow `tracking` exactly.
+For the Plane side (projects, states, labels, priorities), follow `tracking` exactly.

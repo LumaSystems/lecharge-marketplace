@@ -45,14 +45,16 @@ test('crm SKILL.md has required frontmatter and no em dash', async () => {
   assert.equal(md.includes('—'), false, 'em dash found in SKILL.md');
 });
 
-test('lecharge-core keeps the legacy composio server, optional and not required', async () => {
+test('lecharge-core has no legacy composio server or key, and authors are LeCharge SAS', async () => {
   const mcp = await readJSON('plugins/lecharge-core/.mcp.json');
-  assert.ok(mcp.mcpServers?.composio?.url, 'composio MCP server missing');
-  const manifest = await readJSON('plugins/lecharge-core/.claude-plugin/plugin.json');
-  assert.ok(manifest.userConfig?.composio_api_key, 'composio_api_key userConfig missing');
-  assert.equal(manifest.userConfig.composio_api_key.required, false);
-  assert.match(manifest.userConfig.composio_api_key.description, /legacy/i);
-  assert.match(manifest.userConfig.composio_api_key.description, /not used by any skill/);
+  assert.equal(mcp.mcpServers?.composio, undefined);
+  const mkt = await readJSON('.claude-plugin/marketplace.json');
+  assert.equal(mkt.owner.name, 'LeCharge SAS');
+  for (const p of mkt.plugins) {
+    const manifest = await readJSON(path.join(p.source, '.claude-plugin', 'plugin.json'));
+    assert.equal(manifest.author.name, 'LeCharge SAS', p.name);
+    assert.equal(manifest.userConfig?.composio_api_key, undefined, p.name);
+  }
 });
 
 test('lecharge-core bundles the lecharge, twenty and plane MCP servers; lecharge has no headers', async () => {
